@@ -1,6 +1,6 @@
 {
   "name": "@isoline-ui/react-native",
-  "version": "2.1.3",
+  "version": "2.2.0",
   "description": "Shared expressive React Native components with platform-aware interaction",
   "license": "MIT",
   "repository": {

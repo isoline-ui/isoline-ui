@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.0](https://github.com/isoline-ui/isoline-ui/compare/v2.1.3...v2.2.0) (2026-12-25)
+
+
+### Features
+
+* add calm motion, list groups, progress bar, confirm dialog and more ([e47a692](https://github.com/isoline-ui/isoline-ui/commit/e47a692723c312a053d29d58ce64a71112766239))
+* add calm motion, list groups, progress bar, confirm dialog and more ([1b2d8cc](https://github.com/isoline-ui/isoline-ui/commit/1b2d8ccb8e6d40d24fedbd4ef7f3034fd315dd3f))
+
 ## [2.1.3](https://github.com/isoline-ui/isoline-ui/compare/v2.1.2...v2.1.3) (2026-11-24)
 
 
