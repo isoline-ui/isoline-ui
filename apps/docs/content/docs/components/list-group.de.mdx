@@ -1,0 +1,95 @@
+---
+title: 'Listengruppe'
+description: 'Einige Zeilen als eine zusammenhängende Kartengruppe zeigen, ohne Trennlinien und Rahmen.'
+---
+
+<ComponentPreview kind="catalog-list-group" />
+
+Einige Zeilen als eine zusammenhängende Kartengruppe zeigen, ohne Trennlinien und Rahmen.
+
+## Verwendung und Zustände
+
+Jedes Kind wird eine Karte; die äußeren Ecken sind groß, die inneren klein. Leere Kinder (`null`, `false`) fallen weg, bevor die Ecken berechnet werden, Zeilen dürfen also von einer Bedingung abhängen. Ändern Zeilen an Ort und Stelle ihre Höhe, übergib eine Reanimated-Transition als `layout`, etwa `LinearTransition.duration(200)`, und gib den Zeilen stabile Keys. `ListItem` passt hinein: `below` setzt einen Balken oder Chips unter den Text, und ein breites `trailing`-Element bricht bei großer Schrift darunter um. Die Gruppe rendert alle Zeilen auf einmal; für lange Listen verwende FlatList mit `groupRounding(index, count)` und `RowGap`. Auf Einstellungsseiten übernimmt `SettingsGroup` zusätzlich den Seitenabstand.
+
+## Vollständiges Beispiel
+
+Die Demo und dieses Beispiel verwenden dieselbe Implementierung. In einer bestehenden App verwende den vorhandenen Provider weiter.
+
+```tsx title="ListgroupExample.tsx"
+import * as React from 'react';
+import { View, ScrollView } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import * as UI from '@isoline-ui/react-native';
+
+type StoryProps = { de?: boolean };
+
+function ListGroupExample({ de = false }: StoryProps) {
+  const [archived, setArchived] = React.useState(false);
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.ListGroup>
+        <UI.ListItem
+          title={t('Spanish', 'Spanisch')}
+          description={t('3 of 10 lessons', '3 von 10 Lektionen')}
+          below={<UI.ProgressBar progress={0.3} />}
+          onPress={() => {}}
+        />
+        <UI.ListItem
+          title={t('Reminders', 'Erinnerungen')}
+          trailing={<UI.Button size="s" variant="tonal" label={t('Set up', 'Einrichten')} />}
+        />
+        {archived ? (
+          <UI.ListItem title={t('Archived course', 'Archivierter Kurs')} onPress={() => {}} />
+        ) : null}
+      </UI.ListGroup>
+      <UI.Button
+        variant="ghost"
+        label={
+          archived
+            ? t('Hide archived', 'Archivierte ausblenden')
+            : t('Show archived', 'Archivierte anzeigen')
+        }
+        onPress={() => setArchived(!archived)}
+      />
+    </View>
+  );
+}
+
+export function Example() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <UI.IsolineProvider theme={UI.themes.violet.light}>
+          <ListGroupExample de={true} />
+        </UI.IsolineProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
+
+## API
+
+Öffentliche Komponenten: `ListGroup`.
+
+Prüfe große Schrift, deaktivierte Zustände und VoiceOver/TalkBack im nativen Bildschirm. Browser-Demos ersetzen keine Gerätetests.
+
+{/* generated-api:start */}
+
+## Vollständige Props-Referenz
+
+Aus der öffentlichen TypeScript-API erzeugt; CI prüft diese Tabellen auf Änderungen. „—“ bedeutet: kein expliziter Default in der Komponentenfunktion. Die Abschnitte darüber erklären Anwendungsfälle und zustandsabhängiges Verhalten.
+
+### ListGroup
+
+| Prop | Typ | Pflicht | Default | Verhalten |
+| --- | --- | --- | --- | --- |
+| `children` | `React.ReactNode` | ja | — | One card per child. Falsy children are left out before corners are worked out. |
+| `layout` | `LinearTransition` | optional | — | A Reanimated layout transition, for rows that change height in place: they and the cards below slide instead of jumping. Give the rows stable keys. |
+| `style` | `StyleProp<ViewStyle>` | optional | — | — |
+
+[Typdefinition und Implementierung](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/list-group.tsx)
+
+{/* generated-api:end */}

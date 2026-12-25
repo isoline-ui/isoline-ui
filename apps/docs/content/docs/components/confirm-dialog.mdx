@@ -1,0 +1,106 @@
+---
+title: 'Confirm dialog'
+description: 'Ask before something happens that is hard to take back.'
+---
+
+<ComponentPreview kind="catalog-confirm-dialog" />
+
+Ask before something happens that is hard to take back.
+
+## Usage and states
+
+Say in `message` what goes and what stays, and name the action in `confirmLabel` (“Delete”, not “OK”). `destructive` gives it the error color and leaves out the haptic tick. The app controls `visible`: close it in `onConfirm`, or set `loading` while the work runs and close it on success. While loading, neither the backdrop nor Back closes the dialog; show an error as `children`. Use `stacked` when translations are too long to share a row, especially on iOS, where actions in a row share its width equally. If an action can be undone, prefer doing it at once with an `UndoBar`. For anything beyond a question use `Dialog`.
+
+## Complete example
+
+The demo and this example use the same implementation. Reuse the existing provider when integrating this into an app.
+
+```tsx title="ConfirmdialogExample.tsx"
+import * as React from 'react';
+import { View, ScrollView } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import * as UI from '@isoline-ui/react-native';
+
+type StoryProps = { de?: boolean };
+
+function ConfirmDialogExample({ de = false }: StoryProps) {
+  const [open, setOpen] = React.useState(false);
+  const [deleted, setDeleted] = React.useState(false);
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.Button
+        variant="destructive"
+        label={t('Delete list', 'Liste löschen')}
+        onPress={() => setOpen(true)}
+      />
+      {deleted ? (
+        <UI.Text accessibilityLiveRegion="polite">
+          {t('List deleted.', 'Liste gelöscht.')}
+        </UI.Text>
+      ) : null}
+      <UI.ConfirmDialog
+        visible={open}
+        destructive
+        title={t('Delete this list?', 'Diese Liste löschen?')}
+        message={t(
+          'Its tasks go with it. Finished tasks stay in your history.',
+          'Ihre Aufgaben gehen mit. Erledigte Aufgaben bleiben im Verlauf.',
+        )}
+        confirmLabel={t('Delete', 'Löschen')}
+        cancelLabel={t('Keep', 'Behalten')}
+        onCancel={() => setOpen(false)}
+        onConfirm={() => {
+          setDeleted(true);
+          setOpen(false);
+        }}
+      />
+    </View>
+  );
+}
+
+export function Example() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <UI.IsolineProvider theme={UI.themes.violet.light}>
+          <ConfirmDialogExample de={false} />
+        </UI.IsolineProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
+
+## API
+
+Public components: `ConfirmDialog`.
+
+Check large text, disabled states and VoiceOver/TalkBack in the native screen. Browser demos do not replace device tests.
+
+{/* generated-api:start */}
+
+## Complete props reference
+
+Generated from the public TypeScript API; CI checks these tables for drift. “—” means no explicit default in the component function. The sections above explain use cases and state-dependent behavior.
+
+### ConfirmDialog
+
+| Prop | Type | Required | Default | Behavior |
+| --- | --- | --- | --- | --- |
+| `visible` | `boolean` | yes | — | — |
+| `title` | `string` | yes | — | The question, such as “Delete this list?”. |
+| `message` | `string` | optional | — | What goes and what stays. |
+| `confirmLabel` | `string` | yes | — | Names the action, such as “Delete”, rather than “Yes” or “OK”. |
+| `cancelLabel` | `string` | yes | — | — |
+| `destructive` | `boolean` | optional | `false` | For what cannot be taken back: the action takes the error colour and no haptic tick. |
+| `loading` | `boolean` | optional | `false` | While the action runs: it shows as busy, and nothing closes the dialog. |
+| `stacked` | `boolean` | optional | `false` | One button above the other, for labels too long to share a row. |
+| `onConfirm` | `() => void` | yes | — | Runs the action. Closing the dialog, at once or once it is done, is the app's. |
+| `onCancel` | `() => void` | yes | — | Cancel, a tap beside the dialog, Android's Back and the accessibility escape. |
+| `children` | `React.ReactNode` | optional | — | Between the message and the actions: an error, or something to decide first. |
+
+[Type definition and implementation](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/confirm-dialog.tsx)
+
+{/* generated-api:end */}

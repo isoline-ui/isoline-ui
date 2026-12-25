@@ -6,8 +6,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { ChevronDown } from './icons.tsx';
-import { spatial } from '../motion.ts';
-import { useThemeColors } from '../provider.tsx';
+import { useMotion, useThemeColors } from '../provider.tsx';
 
 /** One size for every disclosure chevron, so no two sections look differently foldable. */
 export const EXPAND_INDICATOR_SIZE = 20;
@@ -29,7 +28,7 @@ export interface ExpandIndicatorProps {
  *
  * It turns on the fast spatial spring rather than flipping, and overshoots a
  * little on the way: the Expressive cue that the section is a thing being
- * opened, not a picture being swapped. Reanimated drops the spring for
+ * opened, not a picture being swapped (with calm motion it turns without that). Reanimated drops the spring for
  * "Remove animations" on its own, and the chevron still ends up pointing the
  * right way — the state is carried by where it ends, not by the movement.
  *
@@ -38,11 +37,12 @@ export interface ExpandIndicatorProps {
  */
 export function ExpandIndicator({ expanded, color }: ExpandIndicatorProps) {
   const colors = useThemeColors();
+  const { spatial } = useMotion();
   const turn = useSharedValue(expanded ? 1 : 0);
 
   React.useEffect(() => {
     turn.value = withSpring(expanded ? 1 : 0, spatial.fast);
-  }, [expanded, turn]);
+  }, [expanded, spatial, turn]);
 
   const style = useAnimatedStyle(() => ({
     transform: [{ rotate: `${turn.value * 180}deg` }],

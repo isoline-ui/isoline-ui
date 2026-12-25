@@ -31,6 +31,8 @@ export function AppTheme({ children }: { children: ReactNode }) {
 
 Für eine manuelle Darstellungseinstellung löst du deine gespeicherte Auswahl `light`, `dark` oder `system` in der App auf und wählst danach das Theme. `StatusBar`, Navigationskopf und andere appweite Flächen sollten dieselbe Auswahl verwenden.
 
+Nimm die gespeicherte Auswahl selbst als Quelle, nicht `useColorScheme()` von NativeWind. NativeWind reicht ein gewähltes Schema an das System weiter und meldet es erst, wenn das System es bestätigt. Eine dunkel eingestellte App kann ihre ersten Frames deshalb hell zeichnen. Der Provider wendet sein Theme im selben Render auf Komponenten und semantische Klassen an und hängt nicht von dieser Antwort ab.
+
 ## Ein eigenes Theme erstellen
 
 Beginne mit einem vorhandenen Theme, damit alle benötigten Rollen vorhanden sind. Passe es anschließend mit `extendTheme` an:

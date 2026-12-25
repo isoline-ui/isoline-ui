@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { View, type ViewProps } from 'react-native';
 import { Pressable } from './pressable.tsx';
-import { useThemeColors } from '../provider.tsx';
+import { useRipple, useThemeColors } from '../provider.tsx';
 
 export interface CardProps extends ViewProps {
   header?: React.ReactNode;
@@ -22,6 +22,7 @@ export function Card({
   ...props
 }: CardProps) {
   const colors = useThemeColors();
+  const ripple = useRipple();
   const content = (
     <>
       {header}
@@ -45,6 +46,7 @@ export function Card({
     <Pressable
       {...props}
       style={appearance}
+      android_ripple={{ color: ripple.onNeutral }}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"

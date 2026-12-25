@@ -57,6 +57,11 @@
     "skeleton",
     "accordion",
     "form-field",
-    "combobox"
+    "combobox",
+    "list-group",
+    "progress-bar",
+    "step-indicator",
+    "confirm-dialog",
+    "keyboard-scroll-view"
   ]
 }

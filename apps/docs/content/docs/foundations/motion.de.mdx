@@ -1,0 +1,90 @@
+---
+title: 'Bewegung'
+description: 'Lege fest, wie lebhaft sich Komponenten bewegen, und nimm Rücksicht auf reduzierte Bewegung.'
+---
+
+<ComponentPreview kind="catalog-motion" />
+
+## Expressiv oder ruhig
+
+Komponenten bewegen sich mit Federn. Standardmäßig folgen sie Material 3 Expressive: Bewegungen schwingen leicht über und kommen zur Ruhe, Buttons ändern beim Drücken ihre Form und geben etwas nach. Manche Apps brauchen weniger davon, etwa wenn sie den ganzen Tag benutzt werden oder schon ein lebhaftes Bild zeigen. Übergib einmal `motion="calm"`:
+
+```tsx
+import { IsolineProvider, themes } from '@isoline-ui/react-native';
+
+<IsolineProvider theme={themes.violet.light} motion="calm">
+  {/* Your screens */}
+</IsolineProvider>;
+```
+
+|                                    | `expressive` (Standard)                         | `calm`                                |
+| ---------------------------------- | ----------------------------------------------- | ------------------------------------- |
+| Was sich bewegt, dreht oder wächst | Schwingt leicht über und kommt zur Ruhe         | Kommt genauso schnell an, ohne Federn |
+| Gedrücktes Element (Android)       | Ripple, dazu andere Größe und oft andere Form   | Nur Ripple                            |
+| Gedrücktes Element (iOS)           | Wird blasser; Icons und Toolbar geben auch nach | Wird nur blasser                      |
+| Farben und Deckkraft               | Kein Überschwingen                              | Genauso                               |
+
+Bottom Sheets federn in keinem der beiden Modi. `LoadingIndicator` und die Welle von `WavyProgress` bewegen sich weiter, weil sie sagen, dass etwas läuft. Verwende `animated={false}` oder einen [Fortschrittsbalken](/de/docs/components/progress-bar), wo das ablenkt. Ein verschachtelter Provider übernimmt die Einstellung und kann sie überschreiben.
+
+## Eigene Views genauso bewegen
+
+`useMotion()` liefert die Federn des aktuellen Modus. Eigene Views ändern sich damit zusammen mit den Komponenten:
+
+```tsx title="SlidingHint.tsx"
+import { useEffect } from 'react';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
+import { Text, useMotion } from '@isoline-ui/react-native';
+
+export function SlidingHint({ shown, label }: { shown: boolean; label: string }) {
+  const { spatial } = useMotion();
+  const offset = useSharedValue(shown ? 0 : 24);
+  useEffect(() => {
+    offset.value = withSpring(shown ? 0 : 24, spatial.default);
+  }, [offset, shown, spatial]);
+  const style = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
+  return (
+    <Animated.View style={style}>
+      <Text>{label}</Text>
+    </Animated.View>
+  );
+}
+```
+
+- `spatial.fast`, `.default` und `.slow` sind für Position, Größe und Drehung.
+- `effects.fast`, `.default` und `.slow` sind für Farbe und Deckkraft.
+- `pressMotion` sagt, ob ein gedrücktes Element seine Größe ändern darf.
+- `scheme` ist der Name des Modus.
+
+Die exportierte Konstante `spatial` enthält weiterhin die expressiven Federn und folgt dem Provider nicht. [`useSquish()`](/de/docs/components/layout-motion) folgt ihm: Bei ruhiger Bewegung bleibt die Größe gleich, gib dem Bedienelement also einen Ripple oder lass es blasser werden.
+
+## Reduzierte Bewegung geht vor
+
+Ruhige Bewegung ist eine Gestaltungsentscheidung der App. Reduzierte Bewegung ist ein Wunsch der Person, die sie benutzt, und gilt in beiden Modi. `useReducedMotion()` kennt die Antwort des Systems schon beim ersten Frame und folgt der Einstellung, während die App läuft. Der gleichnamige Hook von Reanimated kennt nur den Stand beim Start der App.
+
+```tsx title="Result.tsx"
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { Text, useReducedMotion } from '@isoline-ui/react-native';
+
+export function Result({ points }: { points: number }) {
+  const reduced = useReducedMotion();
+  return (
+    <Animated.View entering={reduced ? undefined : FadeInDown.duration(200)}>
+      <Text variant="heading">{points} points</Text>
+    </Animated.View>
+  );
+}
+```
+
+Lass die Bewegung weg, nie die Aussage: Was eine Animation mitteilt, muss auch ohne sie da sein. Eine einzelne Reanimated-Animation mit dem Standard `ReduceMotion.System` richtet sich weiterhin nach dem Start der App. Steuere wichtige Animationen deshalb mit dem Hook.
+
+## Werte
+
+| Wert                 | Typ                      | Verwendung                                                                |
+| -------------------- | ------------------------ | ------------------------------------------------------------------------- |
+| `motion`             | `'expressive' \| 'calm'` | Provider-Eigenschaft. Standard: Wert des Elternteils, sonst `expressive`. |
+| `useMotion()`        | `MotionPhysics`          | Federn und Drückverhalten des aktuellen Modus.                            |
+| `useReducedMotion()` | `boolean`                | Ob das System gerade weniger Bewegung verlangt.                           |

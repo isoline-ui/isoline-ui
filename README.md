@@ -37,7 +37,7 @@ explicit theme and has no router, store or persistence dependency.
 - **Themeable.** Violet, Teal and Cyan light/dark presets, or your own via `extendTheme`.
 - **Platform-aware.** Controls follow each OS, with matching geometry, haptics and motion.
 - **Accessible.** Shared field labels, hints and errors, roles, focus handling and reduced motion.
-- **Expressive motion.** Spring-based sheets, wavy progress, loading shapes and motion tokens built on Reanimated.
+- **Expressive motion, or calm.** Spring-based sheets, wavy progress, loading shapes and motion tokens built on Reanimated; `motion="calm"` takes the bounce out.
 - **Native appearance (optional).** Android Material You system colours and iOS Liquid Glass surfaces through [`@isoline-ui/native`](packages/native/README.md).
 - **Localizable.** Labels come from your app's translations, and localized amount and date pickers are included.
 - **TypeScript.** Generated declarations, with source compiled by your app's Metro and NativeWind setup.
@@ -82,10 +82,10 @@ and the [form](https://isoline-ui.github.io/isoline-ui/en/docs/guides/form-scree
 | Inputs    | Text, password, search and amount fields, checkbox, radio groups, switch, slider, searchable selection     |
 | Pickers   | Calendar, date, time and colour pickers                                                                    |
 | Selection | Filter and action chips, list selection and section controls                                               |
-| Layout    | Cards, list rows, accordions, settings lists and rows, top bars, toolbars, tab bars                        |
-| Overlays  | Bottom sheets, panel sheets, dialogs, action menus, popovers, context menus                                |
+| Layout    | Cards, list rows and groups, accordions, settings lists, keyboard-safe scrolling, top bars, tab bars       |
+| Overlays  | Bottom sheets, panel sheets, dialogs, confirmations, action menus, popovers, context menus                 |
 | Feedback  | Banners, snackbars, undo bars, badges, empty states, skeletons                                             |
-| Motion    | Expressive loading indicators, wavy progress, shapes and motion tokens                                     |
+| Motion    | Expressive loading indicators, wavy and flat progress, step indicators, shapes and motion tokens           |
 | Media     | Avatars, swipeable rows, zoomable images                                                                   |
 
 Try them all in the runnable Expo [showcase](examples/showcase).

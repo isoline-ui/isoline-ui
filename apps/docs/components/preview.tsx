@@ -77,6 +77,12 @@ export function ComponentPreview({
     'catalog-form-field': 240,
     'catalog-combobox': 480,
     'catalog-input': 420,
+    'catalog-progress-bar': 240,
+    'catalog-step-indicator': 240,
+    'catalog-list-group': 360,
+    'catalog-confirm-dialog': 400,
+    'catalog-keyboard-scroll-view': 360,
+    'catalog-motion': 420,
   };
   const height =
     compactHeights[kind] ??

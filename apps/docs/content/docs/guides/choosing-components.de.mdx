@@ -23,7 +23,8 @@ ButtonGroup wählt einen Wert. TabBar wählt eine Ansicht; Inhalt und Navigation
 
 | Aufgabe | Komponente | Zuständigkeit |
 | --- | --- | --- |
-| Kurze Bestätigung | Dialog | Explizite Aktionen der App; `dismissible={false}` schützt Änderungen. |
+| Frage vor einer riskanten Aktion | ConfirmDialog | App schließt ihn; `loading` schützt die laufende Aktion. |
+| Kurze Entscheidung oder kleine Eingabe | Dialog | Explizite Aktionen der App; `dismissible={false}` schützt Änderungen. |
 | Kurze Aufgabe über einem Bildschirm | BottomSheet | Modale Fläche; für lange Inhalte begrenztes Scrollen ergänzen. |
 | Formular mit viel Tastatureingabe | PanelSheet | Zuletzt im Screen rendern; folgt der Tastatur. |
 | Aktionsliste | MenuSheet | Für Aktionen statt beliebiger Formularinhalte. |
@@ -32,8 +33,21 @@ ButtonGroup wählt einen Wert. TabBar wählt eine Ansicht; Inhalt und Navigation
 
 Für lange oder mehrstufige Arbeit einen Bildschirm verwenden. `dismissible={false}` sperrt Hintergrund, Plattform-Schließen und Sheet-Gesten; explizite Speichern-/Abbrechen-Aktionen dürfen `visible` weiterhin ändern. Immer eine explizite Ausstiegsmöglichkeit anbieten und laufende Arbeit erklären.
 
+## Fortschritt und Position
+
+| Aufgabe | Komponente | Grund |
+| --- | --- | --- |
+| Der eine Fortschritt, um den es geht | WavyProgress | Groß und lebhaft unter Android, gerade unter iOS. |
+| Fortschritt als Detail oder mehrere zugleich | ProgressBar | Schmal und flach; passt in `below` von ListItem. |
+| Unbekannte Dauer | LoadingIndicator | Sagt, dass etwas läuft. |
+| Position in wenigen Schritten | StepIndicator | Punkte mit vorgelesener Position. |
+
+## Bildschirme mit Textfeldern
+
+Scrolle sie in einer KeyboardScrollView, damit das fokussierte Feld über der Tastatur bleibt. KeyboardInsetView passt für Layouts, die nicht als Ganzes scrollen.
+
 ## Zusammensetzen
 
-Card für allgemeine Inhalte; SettingsCard/SettingsGroup für Einstellungen. ListItem für normale Zeilen, SettingsNavRow für Einstellungsziele. Accordion für aufklappbaren Inhalt, nicht Navigation. FormField für Controls ohne eigenes Label-/Fehlerlayout; Input und TextField nicht doppelt beschriften.
+ListGroup für wenige zusammengehörige Zeilen, Card für andere allgemeine Inhalte; SettingsCard/SettingsGroup für Einstellungen. ListItem für normale Zeilen, SettingsNavRow für Einstellungsziele. Accordion für aufklappbaren Inhalt, nicht Navigation. FormField für Controls ohne eigenes Label-/Fehlerlayout; Input und TextField nicht doppelt beschriften.
 
 Probiere [Formular](/de/docs/guides/form-screen), [Datenliste](/de/docs/guides/data-list-screen) und [Einstellungen](/de/docs/guides/settings-screen).

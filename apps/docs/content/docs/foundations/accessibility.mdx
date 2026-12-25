@@ -21,13 +21,15 @@ For a custom `Pressable`, supply the appropriate `accessibilityRole` and state y
 
 Allow system font scaling and give content room to wrap. Check long translated labels, large text, and the smallest supported screen. Use a visible error message next to the relevant field. For a dynamically displayed error or saved status, consider a React Native live region on the surrounding text where supported.
 
+Let things that sit side by side wrap when text grows, rather than squeeze each other: `flexWrap: 'wrap'` on the row, and a `flexBasis` that keeps some room for the words. `ListItem` and `DialogActions` do this. Use `DialogActions stacked` or `ConfirmDialog stacked` for long button labels, since a button keeps its label on one line. Cap scaling with `maxFontSizeMultiplier` only for short labels in a fixed bar, never for reading text.
+
 ## Handle overlays carefully
 
 Shared sheets and dialogs support backdrop dismissal, Android Back, and iOS accessibility escape. Put focus on the relevant field with `onShow` when needed. Return focus to the triggering control when your surrounding navigation flow requires it. Verify focus order and dismissal with VoiceOver and TalkBack in your app.
 
 ## Respect appearance settings
 
-Use foreground/background pairs with enough contrast. Test both light and dark themes, including your Android system palette. Liquid Glass surfaces fall back to solid colors when Reduce Transparency is enabled. Motion behavior varies by component; loading feedback can remain active while decorative morphing is reduced.
+Use foreground/background pairs with enough contrast. Test both light and dark themes, including your Android system palette. Liquid Glass surfaces fall back to solid colors when Reduce Transparency is enabled. Motion behavior varies by component; loading feedback can remain active while decorative morphing is reduced. For your own animations use `useReducedMotion()`, and show what they say without them too; see [Motion](/en/docs/foundations/motion). Never let progress or a state rest on a bar, a color or a movement alone: put the number or the word beside it.
 
 ## A useful final check
 

@@ -1,0 +1,76 @@
+---
+title: 'Keyboard scroll view'
+description: 'Keep the focused field above the keyboard on a scrolling screen.'
+---
+
+<ComponentPreview kind="catalog-keyboard-scroll-view" />
+
+Keep the focused field above the keyboard on a scrolling screen.
+
+## Usage and states
+
+Use it as the scroll view of any screen with a text field. iOS insets it natively; on edge-to-edge Android it gives up the part the keyboard covers, so the system can scroll the field into view. It must reach the bottom of the screen; do not wrap it in `KeyboardAvoidingView` or `KeyboardInsetView`, and do not use it inside sheets or dialogs, which handle the keyboard themselves. Taps on buttons count while the keyboard is open. Pass a Reanimated shared value as `scrollOffset` to move a header with the page; it takes the place of `onScroll`. The browser preview cannot show the keyboard: check it on devices.
+
+## Complete example
+
+The demo and this example use the same implementation. Reuse the existing provider when integrating this into an app.
+
+```tsx title="KeyboardscrollviewExample.tsx"
+import * as React from 'react';
+import { View, ScrollView } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import * as UI from '@isoline-ui/react-native';
+
+type StoryProps = { de?: boolean };
+
+function KeyboardScrollViewExample({ de = false }: StoryProps) {
+  const [name, setName] = React.useState('');
+  const [city, setCity] = React.useState('');
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <UI.KeyboardScrollView contentContainerStyle={{ gap: 16 }}>
+      <UI.TextField label={t('Name', 'Name')} value={name} onChangeText={setName} />
+      <UI.TextField label={t('City', 'Ort')} value={city} onChangeText={setCity} />
+      <UI.Button label={t('Save', 'Speichern')} disabled={!name || !city} />
+    </UI.KeyboardScrollView>
+  );
+}
+
+export function Example() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <UI.IsolineProvider theme={UI.themes.violet.light}>
+          <KeyboardScrollViewExample de={false} />
+        </UI.IsolineProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
+
+## API
+
+Public components: `KeyboardScrollView`.
+
+Check large text, disabled states and VoiceOver/TalkBack in the native screen. Browser demos do not replace device tests.
+
+{/* generated-api:start */}
+
+## Complete props reference
+
+Generated from the public TypeScript API; CI checks these tables for drift. “—” means no explicit default in the component function. The sections above explain use cases and state-dependent behavior.
+
+### KeyboardScrollView
+
+| Prop | Type | Required | Default | Behavior |
+| --- | --- | --- | --- | --- |
+| `scrollOffset` | `SharedValue<number>` | optional | — | Follows the vertical scroll position on the UI thread, for a header that moves with the page. It takes the place of 'onScroll'. |
+| `ref` | `React.ComponentProps<typeof ScrollView>['ref']` | optional | — | — |
+
+Also accepts inherited React Native props from its declared base type (for example View, Pressable or TextInput), and React ref attributes where applicable. All Isoline-specific props and material options are listed above.
+
+[Type definition and implementation](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/keyboard-scroll-view.tsx)
+
+{/* generated-api:end */}

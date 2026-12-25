@@ -1411,7 +1411,160 @@ export function SettingsScreenExample({ de = false }: StoryProps) {
   );
 }
 
+export function ProgressBarExample({ de = false }: StoryProps) {
+  const goal = 5;
+  const [done, setDone] = React.useState(2);
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <View style={{ gap: 16 }}>
+      <View style={{ gap: 8 }}>
+        <UI.Text>{t(`${done} of ${goal} lessons`, `${done} von ${goal} Lektionen`)}</UI.Text>
+        <UI.ProgressBar
+          progress={done / goal}
+          accessibilityLabel={t('Lessons done', 'Erledigte Lektionen')}
+        />
+      </View>
+      <UI.Button
+        label={t('Finish a lesson', 'Lektion abschließen')}
+        onPress={() => setDone((value) => (value === goal ? 0 : value + 1))}
+      />
+    </View>
+  );
+}
+export function StepIndicatorExample({ de = false }: StoryProps) {
+  const count = 4;
+  const [step, setStep] = React.useState(0);
+  const t = (en: string, german: string) => (de ? german : en);
+  const position = t(`Step ${step + 1} of ${count}`, `Schritt ${step + 1} von ${count}`);
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.Text variant="heading">{position}</UI.Text>
+      <UI.StepIndicator step={step} count={count} accessibilityLabel={position} />
+      <UI.Button
+        label={step === count - 1 ? t('Start again', 'Von vorn') : t('Continue', 'Weiter')}
+        onPress={() => setStep((value) => (value + 1) % count)}
+      />
+    </View>
+  );
+}
+export function ListGroupExample({ de = false }: StoryProps) {
+  const [archived, setArchived] = React.useState(false);
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.ListGroup>
+        <UI.ListItem
+          title={t('Spanish', 'Spanisch')}
+          description={t('3 of 10 lessons', '3 von 10 Lektionen')}
+          below={<UI.ProgressBar progress={0.3} />}
+          onPress={() => {}}
+        />
+        <UI.ListItem
+          title={t('Reminders', 'Erinnerungen')}
+          trailing={<UI.Button size="s" variant="tonal" label={t('Set up', 'Einrichten')} />}
+        />
+        {archived ? (
+          <UI.ListItem title={t('Archived course', 'Archivierter Kurs')} onPress={() => {}} />
+        ) : null}
+      </UI.ListGroup>
+      <UI.Button
+        variant="ghost"
+        label={
+          archived
+            ? t('Hide archived', 'Archivierte ausblenden')
+            : t('Show archived', 'Archivierte anzeigen')
+        }
+        onPress={() => setArchived(!archived)}
+      />
+    </View>
+  );
+}
+export function ConfirmDialogExample({ de = false }: StoryProps) {
+  const [open, setOpen] = React.useState(false);
+  const [deleted, setDeleted] = React.useState(false);
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.Button
+        variant="destructive"
+        label={t('Delete list', 'Liste löschen')}
+        onPress={() => setOpen(true)}
+      />
+      {deleted ? (
+        <UI.Text accessibilityLiveRegion="polite">
+          {t('List deleted.', 'Liste gelöscht.')}
+        </UI.Text>
+      ) : null}
+      <UI.ConfirmDialog
+        visible={open}
+        destructive
+        title={t('Delete this list?', 'Diese Liste löschen?')}
+        message={t(
+          'Its tasks go with it. Finished tasks stay in your history.',
+          'Ihre Aufgaben gehen mit. Erledigte Aufgaben bleiben im Verlauf.',
+        )}
+        confirmLabel={t('Delete', 'Löschen')}
+        cancelLabel={t('Keep', 'Behalten')}
+        onCancel={() => setOpen(false)}
+        onConfirm={() => {
+          setDeleted(true);
+          setOpen(false);
+        }}
+      />
+    </View>
+  );
+}
+export function KeyboardScrollViewExample({ de = false }: StoryProps) {
+  const [name, setName] = React.useState('');
+  const [city, setCity] = React.useState('');
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <UI.KeyboardScrollView contentContainerStyle={{ gap: 16 }}>
+      <UI.TextField label={t('Name', 'Name')} value={name} onChangeText={setName} />
+      <UI.TextField label={t('City', 'Ort')} value={city} onChangeText={setCity} />
+      <UI.Button label={t('Save', 'Speichern')} disabled={!name || !city} />
+    </UI.KeyboardScrollView>
+  );
+}
+export function MotionExample({ de = false }: StoryProps) {
+  const theme = UI.useIsolineTheme();
+  const [motion, setMotion] = React.useState<UI.MotionScheme>('expressive');
+  const [view, setView] = React.useState('day');
+  const [expanded, setExpanded] = React.useState(false);
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <UI.IsolineProvider theme={theme} motion={motion} style={{ flex: 0, gap: 16 }}>
+      <UI.RadioGroup
+        accessibilityLabel={t('Motion', 'Bewegung')}
+        value={motion}
+        onValueChange={(value) => setMotion(value === 'calm' ? 'calm' : 'expressive')}
+      >
+        <UI.RadioItem value="expressive" label={t('Expressive', 'Expressiv')} />
+        <UI.RadioItem value="calm" label={t('Calm', 'Ruhig')} />
+      </UI.RadioGroup>
+      <UI.ButtonGroup
+        value={view}
+        onChange={setView}
+        items={[
+          { id: 'day', label: t('Day', 'Tag') },
+          { id: 'week', label: t('Week', 'Woche') },
+        ]}
+      />
+      <UI.Button
+        label={t('Press and hold', 'Gedrückt halten')}
+        onPress={() => setExpanded(!expanded)}
+      />
+      <UI.ExpandIndicator expanded={expanded} />
+    </UI.IsolineProvider>
+  );
+}
 export const catalogStories = {
+  'progress-bar': ProgressBarExample,
+  'step-indicator': StepIndicatorExample,
+  'list-group': ListGroupExample,
+  'confirm-dialog': ConfirmDialogExample,
+  'keyboard-scroll-view': KeyboardScrollViewExample,
+  motion: MotionExample,
   input: InputExample,
   radio: RadioExample,
   card: CardExample,

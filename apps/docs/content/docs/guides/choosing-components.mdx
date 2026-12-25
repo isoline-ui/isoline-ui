@@ -23,7 +23,8 @@ ButtonGroup chooses a value. TabBar chooses a view; the app supplies the corresp
 
 | Task | Component | Ownership |
 | --- | --- | --- |
-| Short confirmation | Dialog | App supplies explicit actions; `dismissible={false}` protects work. |
+| Question before a risky action | ConfirmDialog | App closes it; `loading` protects a running action. |
+| Short decision or small input | Dialog | App supplies explicit actions; `dismissible={false}` protects work. |
 | Short task above a screen | BottomSheet | Modal surface; add bounded scrolling for long content. |
 | Keyboard-heavy inline form | PanelSheet | Render last in a screen; follows its keyboard. |
 | Action list | MenuSheet | Action-oriented sheet rather than arbitrary form content. |
@@ -32,8 +33,21 @@ ButtonGroup chooses a value. TabBar chooses a view; the app supplies the corresp
 
 Use a full screen for long or multi-step work. `dismissible={false}` blocks backdrop, platform dismissal and sheet gestures; it does not stop your explicit Save/Cancel buttons from changing `visible`. Always provide an explicit exit and explain pending work.
 
+## Progress and position
+
+| Task | Component | Why |
+| --- | --- | --- |
+| The one progress a screen is about | WavyProgress | Large and lively on Android, straight on iOS. |
+| Progress as a detail, or several at once | ProgressBar | Thin and flat; fits in a ListItem's `below`. |
+| Unknown duration | LoadingIndicator | Says that something is underway. |
+| Position in a few steps | StepIndicator | Dots with a spoken position. |
+
+## Screens with text fields
+
+Scroll them in a KeyboardScrollView, so the focused field stays above the keyboard. Use KeyboardInsetView for a layout that does not scroll as a whole.
+
 ## Composition
 
-Use Card for general content; SettingsCard/SettingsGroup for settings-specific grouping. Use ListItem for ordinary rows, SettingsNavRow for a settings destination. Use Accordion for inline disclosure, not navigation. Use FormField for controls without their own label/error layout; avoid duplicate labels around Input or TextField.
+Use ListGroup for a few rows that belong together, Card for other general content; SettingsCard/SettingsGroup for settings-specific grouping. Use ListItem for ordinary rows, SettingsNavRow for a settings destination. Use Accordion for inline disclosure, not navigation. Use FormField for controls without their own label/error layout; avoid duplicate labels around Input or TextField.
 
 Try the [form screen](/en/docs/guides/form-screen), [data list](/en/docs/guides/data-list-screen) and [settings screen](/en/docs/guides/settings-screen).

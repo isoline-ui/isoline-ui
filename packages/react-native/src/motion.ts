@@ -17,8 +17,13 @@
  *
  * The values below are the *expressive* motion scheme. The standard scheme is
  * stiffer and flatter; expressive trades a few milliseconds of settle time for
- * motion you can actually feel. This app uses it everywhere.
+ * motion you can actually feel. It is the default; an app that wants things to
+ * move without overshooting, and to stay put under the finger, asks the
+ * provider for `motion="calm"` and gets the springs of `calmSpatialTokens`.
  */
+
+/** How the components move: Expressive's springs, or the same ones without a bounce. */
+export type MotionScheme = 'expressive' | 'calm';
 
 export interface SpringToken {
   /** 1 = critically damped (no overshoot); below 1 overshoots and settles. */
@@ -31,6 +36,13 @@ export const spatialTokens = {
   fast: { dampingRatio: 0.6, stiffness: 800 },
   default: { dampingRatio: 0.8, stiffness: 380 },
   slow: { dampingRatio: 0.8, stiffness: 200 },
+} as const satisfies Record<string, SpringToken>;
+
+/** Movement under `motion="calm"`: as quick as Expressive's, critically damped. */
+export const calmSpatialTokens = {
+  fast: { ...spatialTokens.fast, dampingRatio: 1 },
+  default: { ...spatialTokens.default, dampingRatio: 1 },
+  slow: { ...spatialTokens.slow, dampingRatio: 1 },
 } as const satisfies Record<string, SpringToken>;
 
 /** Appearance: color, opacity, elevation. Critically damped. */
@@ -75,6 +87,38 @@ export const effects = {
   default: springConfig(effectsTokens.default),
   slow: springConfig(effectsTokens.slow),
 } as const;
+
+export interface MotionPhysics {
+  scheme: MotionScheme;
+  /** Springs for what moves, turns or changes size. */
+  spatial: Record<'fast' | 'default' | 'slow', SpringConfig>;
+  /** Springs for colour and opacity; the same in both schemes. */
+  effects: Record<'fast' | 'default' | 'slow', SpringConfig>;
+  /**
+   * Whether a control changes its size or shape while pressed. Without it the
+   * ripple (Android) or the dimming (iOS) alone shows the press.
+   */
+  pressMotion: boolean;
+}
+
+const PHYSICS: Record<MotionScheme, MotionPhysics> = {
+  expressive: { scheme: 'expressive', spatial, effects, pressMotion: true },
+  calm: {
+    scheme: 'calm',
+    spatial: {
+      fast: springConfig(calmSpatialTokens.fast),
+      default: springConfig(calmSpatialTokens.default),
+      slow: springConfig(calmSpatialTokens.slow),
+    },
+    effects,
+    pressMotion: false,
+  },
+};
+
+/** The physics of a scheme: always the same object, so it is safe in dependency lists. */
+export function motionPhysics(scheme: MotionScheme): MotionPhysics {
+  return PHYSICS[scheme];
+}
 
 /**
  * Stagger between items in a group that animates in together (FAB menu items,

@@ -9,7 +9,7 @@ Allgemeine Zeilen mit führendem Inhalt und nachgelagerten Aktionen zusammensetz
 
 ## Verwendung und Zustände
 
-Ohne `onPress` ist die Zeile ein statischer Container und darf unabhängige Aktionen enthalten. Mit `onPress` ist sie ein Button: führende und nachgelagerte Inhalte dekorativ halten, keine interaktiven Elemente verschachteln. `disabled` sperrt die Zeilenaktion; `selected` ändert Fläche und barrierefreien Zustand. Lange Texte umbrechen. `className` und `style` gelten für die Zeile.
+Ohne `onPress` ist die Zeile ein statischer Container und darf unabhängige Aktionen enthalten. Mit `onPress` ist sie ein Button: führende und nachgelagerte Inhalte dekorativ halten, keine interaktiven Elemente verschachteln. `disabled` sperrt die Zeilenaktion; `selected` ändert Fläche und barrierefreien Zustand. Lange Texte umbrechen, und ein Element am Ende, das nicht mehr daneben passt, rückt darunter. `below` steht unter dem Text, etwa für Balken oder Chips. Zusammengehörige Zeilen kommen in eine `ListGroup`. `className` und `style` gelten für die Zeile.
 
 ## Vollständiges Beispiel
 
@@ -74,6 +74,7 @@ Aus der öffentlichen TypeScript-API erzeugt; CI prüft diese Tabellen auf Ände
 | `description` | `string` | optional | — | — |
 | `leading` | `React.ReactNode` | optional | — | — |
 | `trailing` | `React.ReactNode` | optional | — | — |
+| `below` | `React.ReactNode` | optional | — | Under the words, in line with them: a progress bar, a row of chips. |
 | `onPress` | `() => void` | optional | — | — |
 | `disabled` | `boolean` | optional | — | — |
 | `selected` | `boolean` | optional | — | — |

@@ -10,6 +10,16 @@ Consumers define their own identity through theme values and typography.
 - Sheet dismissal has an accessible Close action and an explicit handle gesture.
 - Dialogs support safe areas, keyboard avoidance and scrollable form contents.
 - Honour system text scaling, reduced motion and platform accessibility.
+- Motion has two schemes, chosen on the provider: Expressive springs, or `calm`,
+  which never overshoots and keeps a pressed control's size and shape. Components
+  take their springs from `useMotion()`, never from the constants. A sheet does not
+  bounce in either. Reduced motion is the user's and comes before both.
+- A press always shows: by a ripple on Android and by dimming on iOS. A change of
+  size may come on top, never instead.
+- Rows that belong together are one group of cards, told by their corners rather
+  than by dividers.
+- Things side by side wrap when text grows; words keep their room.
+- Progress and state never rest on a bar, a colour or a movement alone.
 - The optional `@isoline-ui/native` package provides native Liquid Glass through
   `MaterialSurface`. Solid surfaces remain available on unsupported systems and
   when Reduce Transparency is enabled.

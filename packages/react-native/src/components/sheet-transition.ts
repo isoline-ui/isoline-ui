@@ -9,7 +9,7 @@ import {
   withTiming,
 } from 'react-native-reanimated';
 
-import { spatial } from '../motion.ts';
+import { useMotion } from '../provider.tsx';
 import { useReducedMotion } from '../reduced-motion.ts';
 
 /** How long the scrim takes to dim — the same 120ms the sheets faded in over before. */
@@ -51,6 +51,7 @@ export function useSheetTransition(visible: boolean): SheetTransition {
    * they no longer get is the journey.
    */
   const reducedMotion = useReducedMotion();
+  const { spatial } = useMotion();
   const dim = useSharedValue(0);
   // Parked off-screen until the panel has been measured, so the first frame
   // never shows it at its resting place before the spring has begun.
@@ -89,7 +90,7 @@ export function useSheetTransition(visible: boolean): SheetTransition {
       offset.set(event.nativeEvent.layout.height);
       offset.set(reducedMotion ? 0 : withSpring(0, spatial.default));
     },
-    [height, offset, reducedMotion],
+    [height, offset, reducedMotion, spatial],
   );
 
   const scrimStyle = useAnimatedStyle(() => ({

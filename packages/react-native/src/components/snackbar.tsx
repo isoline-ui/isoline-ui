@@ -6,6 +6,7 @@ import { Pressable } from './pressable.tsx';
 import {
   Surface,
   useIsolinePlatform,
+  useMotion,
   useThemeColors,
   elevation,
   type MaterialOptions,
@@ -31,6 +32,7 @@ export function Snackbar({
   const colors = useThemeColors();
   const glass = useIsolinePlatform() === 'ios' && material !== 'solid';
   const web = Platform.OS === 'web';
+  const calm = useMotion().scheme === 'calm';
   const Box = (glass ? Surface : web ? View : Animated.View) as typeof Animated.View;
   return (
     <View
@@ -42,7 +44,7 @@ export function Snackbar({
           ? { material, glassStyle, tintColor, fallbackColor, interactive }
           : !web
             ? {
-                entering: FadeInDown.springify().damping(20),
+                entering: calm ? FadeInDown.duration(200) : FadeInDown.springify().damping(20),
                 exiting: FadeOutDown.duration(120),
               }
             : {})}

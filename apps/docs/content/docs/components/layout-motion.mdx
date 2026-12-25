@@ -32,9 +32,11 @@ export function CustomCard({ onOpen }: { onOpen: () => void }) {
 }
 ```
 
+With `motion="calm"` on the provider, `useSquish()` keeps the size as it is. Add `android_ripple` to the press target so Android still shows the press; the shared `Pressable` dims on iOS. See [Motion](/en/docs/foundations/motion).
+
 ## List spacing
 
-Use `RowGap` as `ItemSeparatorComponent` on a React Native list when you want the shared 3 dp gap between cards:
+Use `RowGap` as `ItemSeparatorComponent` on a React Native list when you want the shared 3 dp gap between cards. For a few rows that belong together, [ListGroup](/en/docs/components/list-group) sets gaps and corners by itself:
 
 ```tsx
 <FlatList data={items} renderItem={renderItem} ItemSeparatorComponent={RowGap} />

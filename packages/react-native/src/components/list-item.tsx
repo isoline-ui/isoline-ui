@@ -2,23 +2,29 @@ import * as React from 'react';
 import { View, type ViewProps } from 'react-native';
 import { Pressable } from './pressable.tsx';
 import { Text } from './text.tsx';
-import { useThemeColors } from '../provider.tsx';
+import { useRipple, useThemeColors } from '../provider.tsx';
 
 export interface ListItemProps extends ViewProps {
   title: string;
   description?: string;
   leading?: React.ReactNode;
   trailing?: React.ReactNode;
+  /** Under the words, in line with them: a progress bar, a row of chips. */
+  below?: React.ReactNode;
   onPress?: () => void;
   disabled?: boolean;
   selected?: boolean;
 }
+/** The least room the words keep; what is wider than the rest goes under them. */
+const WORDS_WIDTH = 96;
+
 /** A static row can contain trailing actions. An actionable row must not nest controls. */
 export function ListItem({
   title,
   description,
   leading,
   trailing,
+  below,
   onPress,
   disabled,
   selected,
@@ -27,14 +33,28 @@ export function ListItem({
   ...props
 }: ListItemProps) {
   const colors = useThemeColors();
+  const ripple = useRipple();
   const content = (
     <>
       {leading}
-      <View style={{ flex: 1, gap: 4 }}>
-        <Text>{title}</Text>
-        {description ? <Text variant="caption">{description}</Text> : null}
+      {/* With large text a wide control wraps under the words instead of squeezing them. */}
+      <View
+        style={{
+          flex: 1,
+          flexDirection: 'row',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          columnGap: 12,
+          rowGap: 8,
+        }}
+      >
+        <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: WORDS_WIDTH, gap: 4 }}>
+          <Text>{title}</Text>
+          {description ? <Text variant="caption">{description}</Text> : null}
+          {below ? <View style={{ marginTop: 4 }}>{below}</View> : null}
+        </View>
+        {trailing}
       </View>
-      {trailing}
     </>
   );
   const appearance = [
@@ -54,6 +74,7 @@ export function ListItem({
     <Pressable
       {...props}
       style={appearance}
+      android_ripple={{ color: ripple.onNeutral }}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"

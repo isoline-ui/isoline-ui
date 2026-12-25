@@ -16,9 +16,9 @@ import type { IconProps } from './icons.tsx';
 import { AnimatedPressable, Pressable } from './pressable.tsx';
 import { Text } from './text.tsx';
 import { useIsolinePlatform, useHaptics } from '../provider.tsx';
-import { spatial } from '../motion.ts';
 import { corner } from '../shape.ts';
 import {
+  useMotion,
   useRipple,
   useThemeColors,
   type RippleColors,
@@ -207,6 +207,7 @@ export function Button({
   const { selectionHaptic } = useHaptics();
   const ripple = useRipple();
   const colors = useThemeColors();
+  const { spatial, pressMotion } = useMotion();
   const pressed = useSharedValue(0);
   const resolvedVariant = variant ?? 'default';
   const resolvedSize = size ?? 'm';
@@ -228,7 +229,9 @@ export function Button({
     : shape === 'round'
       ? metrics.height / 2
       : metrics.square;
-  const active = ios ? rest : shape === 'round' ? metrics.square : metrics.height / 2;
+  // With calm motion, as on iOS, the shape at rest is the shape under the finger.
+  const active =
+    ios || !pressMotion ? rest : shape === 'round' ? metrics.square : metrics.height / 2;
 
   // Radius is shared with the wrapper below so the ripple's own clip morphs
   // in lockstep with the visible shape — a Pressable can only self-clip its
@@ -237,8 +240,9 @@ export function Button({
   const radiusStyle = useAnimatedStyle(() => ({
     borderRadius: rest + (active - rest) * pressed.value,
   }));
+  const give = pressMotion ? 0.03 : 0;
   const scaleStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: 1 - pressed.value * 0.03 }],
+    transform: [{ scale: 1 - pressed.value * give }],
   }));
 
   return (
@@ -273,7 +277,7 @@ export function Button({
           web || ios || materialActive
             ? {
                 borderRadius: pressedNow ? active : rest,
-                transform: ios ? undefined : [{ scale: pressedNow ? 0.97 : 1 }],
+                transform: ios ? undefined : [{ scale: pressedNow ? 1 - give : 1 }],
               }
             : radiusStyle,
           animated && scaleStyle,

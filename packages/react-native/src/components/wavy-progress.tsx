@@ -14,9 +14,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-import { spatial } from '../motion.ts';
 import { useReducedMotion } from '../reduced-motion.ts';
-import { useIsolinePlatform, useThemeColors } from '../provider.tsx';
+import { useIsolinePlatform, useMotion, useThemeColors } from '../provider.tsx';
 
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
@@ -55,6 +54,7 @@ export function WavyProgress({
   const ios = useIsolinePlatform() === 'ios';
   const colors = useThemeColors();
   const reduced = useReducedMotion();
+  const { spatial } = useMotion();
   const [width, setWidth] = React.useState(0);
   const numeric = typeof progress === 'number';
   const value = useSharedValue(numeric ? progress : 0);
@@ -75,7 +75,7 @@ export function WavyProgress({
   React.useEffect(() => {
     if (typeof progress === 'number')
       value.value = moving ? withSpring(progress, spatial.slow) : progress;
-  }, [moving, progress, value]);
+  }, [moving, progress, spatial, value]);
 
   React.useEffect(() => {
     if (!moving) {

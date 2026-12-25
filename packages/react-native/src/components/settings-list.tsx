@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { Check, ChevronRight, type IconProps } from './icons.tsx';
 import { Pressable } from './pressable.tsx';
-import { RowGap } from './row-gap.tsx';
+import { ListGroup } from './list-group.tsx';
 import { SelectField, type SelectOption } from './select-field.tsx';
 import { Switch } from './switch.tsx';
 import { Text } from './text.tsx';
@@ -21,20 +21,6 @@ import { cn } from '../utils.ts';
  */
 
 export type SettingsIcon = React.ComponentType<IconProps>;
-
-/**
- * Corner radii for one row of a connected group.
- *
- * M3 Expressive draws a settings group as separate cards that still read as
- * one object: the group's outer corners stay large, and every corner facing a
- * neighbour tightens to the small step.
- */
-export function groupRounding(index: number, count: number): string {
-  if (count === 1) return 'rounded-3xl';
-  if (index === 0) return 'rounded-t-3xl rounded-b-lg';
-  if (index === count - 1) return 'rounded-t-lg rounded-b-3xl';
-  return 'rounded-lg';
-}
 
 export function SettingsSection({
   title,
@@ -58,31 +44,11 @@ export function SettingsSection({
 /**
  * A run of rows drawn as one connected card group.
  *
- * Takes the rows as children rather than as data so a screen can drop one on a
- * condition (`{Platform.OS === 'android' ? <Row/> : null}`) and still get the
- * rounding right — a falsy child is discarded here, before the corners are
- * worked out, so a hidden row never leaves a flattened corner behind.
+ * A `ListGroup` at the settings screen's inset; rows can be dropped on a
+ * condition and the corners still come out right.
  */
 export function SettingsGroup({ children }: { children: React.ReactNode }) {
-  const rows = React.Children.toArray(children).filter(React.isValidElement);
-
-  return (
-    <View className="mx-4">
-      {rows.map((row, index) => (
-        <React.Fragment key={row.key ?? index}>
-          {index > 0 ? <RowGap /> : null}
-          <View
-            className={cn(
-              'overflow-hidden bg-surfaceContainerLow',
-              groupRounding(index, rows.length),
-            )}
-          >
-            {row}
-          </View>
-        </React.Fragment>
-      ))}
-    </View>
-  );
+  return <ListGroup style={{ marginHorizontal: 16 }}>{children}</ListGroup>;
 }
 
 function RowLabel({

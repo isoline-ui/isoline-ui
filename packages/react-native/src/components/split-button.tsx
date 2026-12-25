@@ -18,9 +18,8 @@ import { ChevronUp } from './icons.tsx';
 import { AnimatedPressable, Pressable } from './pressable.tsx';
 import { Text } from './text.tsx';
 import { useHaptics } from '../provider.tsx';
-import { spatial } from '../motion.ts';
 import { corner } from '../shape.ts';
-import { elevation, useRipple, useThemeColors } from '../provider.tsx';
+import { elevation, useMotion, useRipple, useThemeColors } from '../provider.tsx';
 
 /**
  * Material 3 Expressive split button.
@@ -82,12 +81,13 @@ export function SplitButton({
   const [open, setOpen] = React.useState(false);
   // Where to pin the menu, measured off the trailing half as it opens.
   const trailingRef = React.useRef<React.ElementRef<typeof View>>(null);
+  const { spatial } = useMotion();
   const progress = useSharedValue(0);
 
   const close = React.useCallback(() => {
     setOpen(false);
     progress.value = withSpring(0, spatial.default);
-  }, [progress]);
+  }, [progress, spatial]);
 
   /**
    * The menu lives in a modal rather than in an absolutely positioned sibling,
@@ -99,7 +99,7 @@ export function SplitButton({
     setOpen(true);
     selectionHaptic();
     progress.value = withSpring(1, spatial.default);
-  }, [selectionHaptic, progress]);
+  }, [selectionHaptic, progress, spatial]);
 
   const trailingStyle = useAnimatedStyle(() => {
     const pill = HEIGHT / 2;

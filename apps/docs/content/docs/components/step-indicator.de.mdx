@@ -1,0 +1,79 @@
+---
+title: 'Schrittanzeige'
+description: 'Die Position in wenigen Schritten zeigen, etwa bei einer Begrüßung oder einem kurzen Formular.'
+---
+
+<ComponentPreview kind="catalog-step-indicator" />
+
+Die Position in wenigen Schritten zeigen, etwa bei einer Begrüßung oder einem kurzen Formular.
+
+## Verwendung und Zustände
+
+`step` zählt ab 0. Der aktuelle Punkt streckt sich zur Pille, die vorherigen bleiben gefüllt. Die Punkte sind keine Buttons: Der Bildschirm braucht eigene Aktionen für Zurück und Weiter. `accessibilityLabel` ist erforderlich und nennt die Position in Worten und in der Sprache der App, etwa „Schritt 2 von 4“. Geeignet für höchstens etwa sieben Schritte; darüber hinaus verwende Text oder einen `ProgressBar`.
+
+## Vollständiges Beispiel
+
+Die Demo und dieses Beispiel verwenden dieselbe Implementierung. In einer bestehenden App verwende den vorhandenen Provider weiter.
+
+```tsx title="StepindicatorExample.tsx"
+import * as React from 'react';
+import { View, ScrollView } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import * as UI from '@isoline-ui/react-native';
+
+type StoryProps = { de?: boolean };
+
+function StepIndicatorExample({ de = false }: StoryProps) {
+  const count = 4;
+  const [step, setStep] = React.useState(0);
+  const t = (en: string, german: string) => (de ? german : en);
+  const position = t(`Step ${step + 1} of ${count}`, `Schritt ${step + 1} von ${count}`);
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.Text variant="heading">{position}</UI.Text>
+      <UI.StepIndicator step={step} count={count} accessibilityLabel={position} />
+      <UI.Button
+        label={step === count - 1 ? t('Start again', 'Von vorn') : t('Continue', 'Weiter')}
+        onPress={() => setStep((value) => (value + 1) % count)}
+      />
+    </View>
+  );
+}
+
+export function Example() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <UI.IsolineProvider theme={UI.themes.violet.light}>
+          <StepIndicatorExample de={true} />
+        </UI.IsolineProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
+
+## API
+
+Öffentliche Komponenten: `StepIndicator`.
+
+Prüfe große Schrift, deaktivierte Zustände und VoiceOver/TalkBack im nativen Bildschirm. Browser-Demos ersetzen keine Gerätetests.
+
+{/* generated-api:start */}
+
+## Vollständige Props-Referenz
+
+Aus der öffentlichen TypeScript-API erzeugt; CI prüft diese Tabellen auf Änderungen. „—“ bedeutet: kein expliziter Default in der Komponentenfunktion. Die Abschnitte darüber erklären Anwendungsfälle und zustandsabhängiges Verhalten.
+
+### StepIndicator
+
+| Prop | Typ | Pflicht | Default | Verhalten |
+| --- | --- | --- | --- | --- |
+| `step` | `number` | ja | — | The step on screen, counted from 0. |
+| `count` | `number` | ja | — | — |
+| `accessibilityLabel` | `string` | ja | — | Says the position in words, such as “Step 2 of 4”: dots alone say nothing. |
+
+[Typdefinition und Implementierung](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/step-indicator.tsx)
+
+{/* generated-api:end */}

@@ -14,9 +14,9 @@ import { Plus, type IconProps } from './icons.tsx';
 import { Pressable } from './pressable.tsx';
 import { Text } from './text.tsx';
 import { useHaptics, useLabels } from '../provider.tsx';
-import { spatial, staggerFor } from '../motion.ts';
+import { staggerFor } from '../motion.ts';
 import { useReducedMotion } from '../reduced-motion.ts';
-import { elevation, useRipple, useThemeColors } from '../provider.tsx';
+import { elevation, useMotion, useRipple, useThemeColors } from '../provider.tsx';
 
 export interface FabMenuAction {
   disabled?: boolean;
@@ -56,6 +56,7 @@ export function LegacyFabMenu({ bottom, label, actions }: FabMenuProps) {
   const ripple = useRipple();
   const reducedMotion = useReducedMotion();
   const [open, setOpen] = React.useState(false);
+  const { spatial } = useMotion();
   const progress = useSharedValue(0);
 
   React.useEffect(() => {
@@ -68,7 +69,7 @@ export function LegacyFabMenu({ bottom, label, actions }: FabMenuProps) {
       return true;
     });
     return () => subscription.remove();
-  }, [open, progress]);
+  }, [open, progress, spatial]);
 
   const fabStyle = useAnimatedStyle(() => {
     const size = FAB_MENU_SIZE + (CLOSE_SIZE - FAB_MENU_SIZE) * progress.value;

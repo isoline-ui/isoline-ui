@@ -19,8 +19,7 @@ import { Text } from './text.tsx';
 import { Platform } from 'react-native';
 import { Surface, type MaterialOptions, useIsolinePlatform, useHaptics } from '../provider.tsx';
 import { useReducedMotion } from '../reduced-motion.ts';
-import { spatial } from '../motion.ts';
-import { elevation, useRipple, useThemeColors } from '../provider.tsx';
+import { elevation, useMotion, useRipple, useThemeColors } from '../provider.tsx';
 import { cn } from '../utils.ts';
 
 /**
@@ -152,15 +151,16 @@ export function Toolbar(props: ToolbarProps | ToolbarContainerProps) {
   );
 }
 
-/** Shared press physics: the item is pushed down, then springs back. */
+/** Shared press physics: the item is pushed down, then springs back; calm motion leaves it be. */
 function usePressScale() {
+  const { spatial, pressMotion } = useMotion();
   const scale = useSharedValue(1);
 
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
   const handlers = {
     onPressIn: () => {
-      scale.value = withSpring(0.86, spatial.fast);
+      scale.value = withSpring(pressMotion ? 0.86 : 1, spatial.fast);
     },
     onPressOut: () => {
       scale.value = withSpring(1, spatial.default);
@@ -300,6 +300,7 @@ export interface ToolbarAutoHide {
   style: AnimatedStyle<ViewStyle>;
 }
 export function useToolbarAutoHide(travel: number): ToolbarAutoHide {
+  const { spatial } = useMotion();
   const hidden = useSharedValue(0);
   const [webHidden, setWebHidden] = React.useState(false);
   const reducedMotion = useReducedMotion();

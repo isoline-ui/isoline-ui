@@ -1,0 +1,90 @@
+---
+title: 'Motion'
+description: 'Choose how lively components move, and respect people who ask for less.'
+---
+
+<ComponentPreview kind="catalog-motion" />
+
+## Expressive or calm
+
+Components move on springs. By default they follow Material 3 Expressive: movement overshoots a little and settles, and buttons change shape and give under the finger. Some apps want less of that, such as one used all day or one that already has a lively picture on screen. Pass `motion="calm"` once:
+
+```tsx
+import { IsolineProvider, themes } from '@isoline-ui/react-native';
+
+<IsolineProvider theme={themes.violet.light} motion="calm">
+  {/* Your screens */}
+</IsolineProvider>;
+```
+
+|                             | `expressive` (default)                        | `calm`                               |
+| --------------------------- | --------------------------------------------- | ------------------------------------ |
+| What moves, turns or grows  | Overshoots slightly and settles               | Arrives as quickly, without a bounce |
+| A pressed control (Android) | Ripple, plus a change of size and often shape | Ripple only                          |
+| A pressed control (iOS)     | Dims; icons and toolbar items also give       | Dims only                            |
+| Colors and opacity          | No overshoot                                  | The same                             |
+
+Bottom sheets never bounce, in either scheme. `LoadingIndicator` and the wave of `WavyProgress` keep moving because they say that something is underway; use `animated={false}` or a [progress bar](/en/docs/components/progress-bar) where that distracts. A nested provider inherits the setting and can override it.
+
+## Move your own views the same way
+
+`useMotion()` returns the springs of the current scheme, so custom views change along with the components:
+
+```tsx title="SlidingHint.tsx"
+import { useEffect } from 'react';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
+import { Text, useMotion } from '@isoline-ui/react-native';
+
+export function SlidingHint({ shown, label }: { shown: boolean; label: string }) {
+  const { spatial } = useMotion();
+  const offset = useSharedValue(shown ? 0 : 24);
+  useEffect(() => {
+    offset.value = withSpring(shown ? 0 : 24, spatial.default);
+  }, [offset, shown, spatial]);
+  const style = useAnimatedStyle(() => ({ transform: [{ translateY: offset.value }] }));
+  return (
+    <Animated.View style={style}>
+      <Text>{label}</Text>
+    </Animated.View>
+  );
+}
+```
+
+- `spatial.fast`, `.default` and `.slow` are for position, size and rotation.
+- `effects.fast`, `.default` and `.slow` are for color and opacity.
+- `pressMotion` says whether a pressed control may change its size.
+- `scheme` is the name of the scheme.
+
+The exported `spatial` constant remains the Expressive springs and does not follow the provider. [`useSquish()`](/en/docs/components/layout-motion) does: with calm motion it leaves the size alone, so give its press target a ripple or let it dim.
+
+## Reduced motion comes first
+
+Calm motion is a design choice of the app. Reduced motion is a request of the person using it, and applies in both schemes. `useReducedMotion()` starts with the system's answer on the first frame and follows the setting while the app runs. Reanimated's hook of the same name only knows the answer from when the app started.
+
+```tsx title="Result.tsx"
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { Text, useReducedMotion } from '@isoline-ui/react-native';
+
+export function Result({ points }: { points: number }) {
+  const reduced = useReducedMotion();
+  return (
+    <Animated.View entering={reduced ? undefined : FadeInDown.duration(200)}>
+      <Text variant="heading">{points} points</Text>
+    </Animated.View>
+  );
+}
+```
+
+Leave out the movement, never the message: whatever an animation says must also be there without it. A single Reanimated animation with the default `ReduceMotion.System` still goes by the app's start, so gate the ones that matter with the hook.
+
+## Values
+
+| Value                | Type                     | How to use it                                                   |
+| -------------------- | ------------------------ | --------------------------------------------------------------- |
+| `motion`             | `'expressive' \| 'calm'` | Provider property. Defaults to the parent's, then `expressive`. |
+| `useMotion()`        | `MotionPhysics`          | Springs and press behavior of the current scheme.               |
+| `useReducedMotion()` | `boolean`                | Whether the system asks for less motion now.                    |

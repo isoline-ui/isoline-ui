@@ -15,8 +15,7 @@ import Animated, {
 import { Surface, type MaterialOptions } from '../provider.tsx';
 import { usesPlatformMaterial } from '../material.ts';
 import { Pressable } from './pressable.tsx';
-import { spatial } from '../motion.ts';
-import { useIsolinePlatform, useRipple, useThemeColors } from '../provider.tsx';
+import { useIsolinePlatform, useMotion, useRipple, useThemeColors } from '../provider.tsx';
 import { cn } from '../utils.ts';
 
 export interface IconButtonProps extends MaterialOptions {
@@ -75,9 +74,11 @@ export function IconButton({
   const colors = useThemeColors();
   const ripple = useRipple();
   // The symbol gives a little under the finger, as the ripple spreads round it.
+  const { spatial, pressMotion } = useMotion();
+  const give = pressMotion ? 0.14 : 0;
   const pressed = useSharedValue(0);
   const iconStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: 1 - pressed.value * 0.14 }],
+    transform: [{ scale: 1 - pressed.value * give }],
   }));
 
   const control = (

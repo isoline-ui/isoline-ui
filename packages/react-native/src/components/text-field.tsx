@@ -10,9 +10,9 @@ import Animated, {
 
 import { Text } from './text.tsx';
 import { PasswordVisibility } from './password-visibility.tsx';
-import { effects, spatial } from '../motion.ts';
+import { effects } from '../motion.ts';
 import { corner } from '../shape.ts';
-import { useIsolinePlatform, useThemeColors } from '../provider.tsx';
+import { useIsolinePlatform, useMotion, useThemeColors } from '../provider.tsx';
 import { cn } from '../utils.ts';
 
 type TextInputInstance = React.ElementRef<typeof TextInput>;
@@ -75,12 +75,13 @@ export const TextField: React.ForwardRefExoticComponent<
   const [focused, setFocused] = React.useState(false);
   const floated = focused || Boolean(value);
 
+  const { spatial } = useMotion();
   const float = useSharedValue(floated ? 1 : 0);
   const focus = useSharedValue(focused ? 1 : 0);
 
   React.useEffect(() => {
     float.value = withSpring(floated ? 1 : 0, spatial.default);
-  }, [floated, float]);
+  }, [floated, float, spatial]);
 
   React.useEffect(() => {
     focus.value = withSpring(focused ? 1 : 0, effects.default);
