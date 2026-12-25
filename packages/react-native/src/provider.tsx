@@ -11,6 +11,8 @@ import {
   type RippleColors,
 } from './theme.ts';
 
+import { motionPhysics, type MotionPhysics, type MotionScheme } from './motion.ts';
+export type { MotionPhysics, MotionScheme } from './motion.ts';
 import type { MaterialOptions } from './material.ts';
 export type { MaterialOptions } from './material.ts';
 import { resolvePlatform, type IsolinePlatform } from './platform.ts';
@@ -45,6 +47,7 @@ interface UIContext {
   ripple: RippleColors;
   labels: IsolineLabels;
   haptics: IsolineHaptics;
+  motion: MotionPhysics;
 }
 
 const Context = React.createContext<UIContext | null>(null);
@@ -58,6 +61,12 @@ export interface IsolineProviderProps {
   surface?: React.ComponentType<IsolineSurfaceProps>;
   labels?: Partial<IsolineLabels>;
   haptics?: Partial<IsolineHaptics>;
+  /**
+   * `expressive` (the default) springs, overshoots a little and gives under the
+   * finger. `calm` moves without a bounce, and controls keep their size and
+   * shape while pressed. A nested provider inherits it.
+   */
+  motion?: MotionScheme;
   children: React.ReactNode;
   className?: string;
   style?: StyleProp<ViewStyle>;
@@ -66,7 +75,7 @@ export interface IsolineProviderProps {
 /**
  * Supplies component contracts and CSS roles together. Preferences, translation,
  * font loading and native haptic implementations remain in the consuming app.
- * A nested provider inherits labels/haptics; its theme is explicit.
+ * A nested provider inherits labels/haptics/motion; its theme is explicit.
  */
 export function IsolineProvider({
   theme,
@@ -76,6 +85,7 @@ export function IsolineProvider({
   surfaceGroupComponent,
   labels,
   haptics,
+  motion,
   children,
   className,
   style,
@@ -98,6 +108,7 @@ export function IsolineProvider({
         ...labels,
       },
       haptics: { ...noHaptics, ...parent?.haptics, ...haptics },
+      motion: motion ? motionPhysics(motion) : (parent?.motion ?? motionPhysics('expressive')),
     }),
     [
       theme,
@@ -107,6 +118,7 @@ export function IsolineProvider({
       surfaceGroupComponent,
       labels,
       haptics,
+      motion,
       parent,
     ],
   );
@@ -139,6 +151,14 @@ export function useLabels() {
 }
 export function useHaptics() {
   return useUI().haptics;
+}
+
+/**
+ * The motion the provider was given, for an app's own animated views. Outside a
+ * provider it is Expressive's, as the motion hooks can be used on their own.
+ */
+export function useMotion(): MotionPhysics {
+  return React.useContext(Context)?.motion ?? motionPhysics('expressive');
 }
 
 export function useIsolinePlatform() {

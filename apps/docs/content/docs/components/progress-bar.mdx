@@ -1,0 +1,85 @@
+---
+title: 'Progress bar'
+description: 'Show progress that is a detail, as a thin flat bar.'
+---
+
+<ComponentPreview kind="catalog-progress-bar" />
+
+Show progress that is a detail, as a thin flat bar.
+
+## Usage and states
+
+Use it in list rows, under titles, or where several bars share a screen; keep `WavyProgress` for the one progress a screen is about, and `LoadingIndicator` for an unknown duration. `progress` runs from 0 to 1 and is clamped; 0 of 0 shows as empty. The fill glides to a new value and never past it; under reduced motion it is simply there. Always show the numbers next to the bar, and pass an `accessibilityLabel` that says what is progressing.
+
+## Complete example
+
+The demo and this example use the same implementation. Reuse the existing provider when integrating this into an app.
+
+```tsx title="ProgressbarExample.tsx"
+import * as React from 'react';
+import { View, ScrollView } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import * as UI from '@isoline-ui/react-native';
+
+type StoryProps = { de?: boolean };
+
+function ProgressBarExample({ de = false }: StoryProps) {
+  const goal = 5;
+  const [done, setDone] = React.useState(2);
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <View style={{ gap: 16 }}>
+      <View style={{ gap: 8 }}>
+        <UI.Text>{t(`${done} of ${goal} lessons`, `${done} von ${goal} Lektionen`)}</UI.Text>
+        <UI.ProgressBar
+          progress={done / goal}
+          accessibilityLabel={t('Lessons done', 'Erledigte Lektionen')}
+        />
+      </View>
+      <UI.Button
+        label={t('Finish a lesson', 'Lektion abschließen')}
+        onPress={() => setDone((value) => (value === goal ? 0 : value + 1))}
+      />
+    </View>
+  );
+}
+
+export function Example() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <UI.IsolineProvider theme={UI.themes.violet.light}>
+          <ProgressBarExample de={false} />
+        </UI.IsolineProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
+
+## API
+
+Public components: `ProgressBar`.
+
+Check large text, disabled states and VoiceOver/TalkBack in the native screen. Browser demos do not replace device tests.
+
+{/* generated-api:start */}
+
+## Complete props reference
+
+Generated from the public TypeScript API; CI checks these tables for drift. “—” means no explicit default in the component function. The sections above explain use cases and state-dependent behavior.
+
+### ProgressBar
+
+| Prop | Type | Required | Default | Behavior |
+| --- | --- | --- | --- | --- |
+| `progress` | `number` | yes | — | 0 to 1; anything beyond is clamped. |
+| `accessibilityLabel` | `string` | optional | — | What is progressing. A bar inside a row that already says it can go without. |
+| `height` | `number` | optional | `6` | — |
+| `color` | `string` | optional | — | — |
+| `trackColor` | `string` | optional | — | — |
+
+[Type definition and implementation](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/progress-bar.tsx)
+
+{/* generated-api:end */}

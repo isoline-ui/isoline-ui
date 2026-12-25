@@ -27,13 +27,17 @@ Nutze `labels={{ close: 'Close' }}` für Englisch oder `labels={{ close: 'Schlie
 
 Übergib eigene Callbacks für `selectionHaptic` und `impactHaptic`. Ohne diese Callbacks wird kein haptisches Feedback ausgelöst. Unter [Haptisches Feedback](/de/docs/foundations/haptics) findest du ein Expo-Beispiel, das eine gespeicherte Einstellung berücksichtigt.
 
+## Die Bewegung wählen
+
+`motion="calm"` nimmt den Federn das Überschwingen, und Bedienelemente behalten beim Drücken ihre Größe. Der Standard ist `expressive`. Siehe [Bewegung](/de/docs/foundations/motion).
+
 ## Verschachtelte Provider
 
-Ein verschachtelter Provider braucht ein ausdrückliches `theme`. Er übernimmt Beschriftungen und haptische Callbacks des übergeordneten Providers und ergänzt deine Überschreibungen. Seine Root-View verwendet standardmäßig `flex: 1`. Übergib bei einer kleinen Vorschau oder einem Teilbereich ein passendes `style`.
+Ein verschachtelter Provider braucht ein ausdrückliches `theme`. Er übernimmt Beschriftungen, haptische Callbacks und Bewegung des übergeordneten Providers und ergänzt deine Überschreibungen. Seine Root-View verwendet standardmäßig `flex: 1`. Übergib bei einer kleinen Vorschau oder einem Teilbereich ein passendes `style`.
 
 ## Aktuelle Werte lesen
 
-`useIsolineTheme()` liefert das vollständige Theme, `useThemeColors()` konkrete Farbwerte, `useRipple()` Android-Ripple-Farben, `useLabels()` gemeinsame Beschriftungen und `useHaptics()` deine Callbacks. Rufe die Hooks in einer untergeordneten Komponente auf, nicht oberhalb des Providers in derselben Komponente.
+`useIsolineTheme()` liefert das vollständige Theme, `useThemeColors()` konkrete Farbwerte, `useRipple()` Android-Ripple-Farben, `useLabels()` gemeinsame Beschriftungen, `useHaptics()` deine Callbacks und `useMotion()` die Federn. Rufe die Hooks in einer untergeordneten Komponente auf, nicht oberhalb des Providers in derselben Komponente.
 
 ## Eigenschaften
 
@@ -42,5 +46,6 @@ Ein verschachtelter Provider braucht ein ausdrückliches `theme`. Er übernimmt 
 | `theme`             | `IsolineTheme · erforderlich` | Das Theme für den gesamten Teilbaum.                                 |
 | `labels`            | `{ close?: string }`          | Überschreibe gemeinsame Beschriftungen. Der Standard lautet „Close“. |
 | `haptics`           | `Partial<IsolineHaptics>`     | Binde die haptischen Funktionen deiner App an.                       |
+| `motion`            | `'expressive' \| 'calm'`      | Wie lebhaft sich Komponenten bewegen. Standard: `expressive`.        |
 | `style / className` | `View-Styles`                 | Gestalte die Root-View des Providers.                                |
 | `children`          | `ReactNode · erforderlich`    | Deine Bildschirme oder Komponenten.                                  |

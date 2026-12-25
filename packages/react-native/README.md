@@ -63,6 +63,11 @@ Haptics are opt-in: pass `haptics={{ selectionHaptic, impactHaptic }}` from the
 app so its saved preference is honoured. Labels are similarly supplied from
 the app's translations. There is no navigation or persistence dependency.
 
+Motion is Material 3 Expressive by default. `motion="calm"` on the provider takes
+the overshoot out of the springs and keeps controls the same size while pressed;
+`useMotion()` gives an app's own views the same springs. `useReducedMotion()`
+follows the system setting while the app runs.
+
 ## Packaging
 
 `react-native` and default exports point to TypeScript source for Metro.

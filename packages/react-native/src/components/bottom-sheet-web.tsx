@@ -16,8 +16,7 @@ import {
   useIsolinePlatform,
   useLabels,
 } from '../provider.tsx';
-import { spatial } from '../motion.ts';
-import { elevation } from '../provider.tsx';
+import { elevation, useMotion } from '../provider.tsx';
 
 const CLOSE_SHARE = 0.3;
 const CLOSE_VELOCITY = 900;
@@ -65,6 +64,7 @@ export function BottomSheet({
   const Box = (web ? View : Animated.View) as typeof Animated.View;
   const labels = useLabels();
   const colors = useThemeColors();
+  const { spatial } = useMotion();
   const { scrimStyle, panelStyle, onPanelLayout, drag, height, reducedMotion } =
     useSheetTransition(visible);
 

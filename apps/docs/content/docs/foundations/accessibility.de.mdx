@@ -21,13 +21,15 @@ Setze bei einem eigenen `Pressable` die passende `accessibilityRole` und den Zus
 
 Erlaube die System-Schriftskalierung und gib Inhalten Raum für Zeilenumbrüche. Prüfe lange Übersetzungen, große Schrift und den kleinsten unterstützten Bildschirm. Zeige Fehler direkt beim betroffenen Feld. Für dynamisch eingeblendete Fehler oder Speicherbestätigungen kann eine React-Native-Live-Region auf dem Text sinnvoll sein, soweit unterstützt.
 
+Lass nebeneinanderstehende Elemente bei großer Schrift umbrechen, statt sie zusammenzudrücken: `flexWrap: 'wrap'` auf der Zeile und ein `flexBasis`, das dem Text etwas Platz sichert. `ListItem` und `DialogActions` machen das bereits. Verwende bei langen Button-Texten `DialogActions stacked` oder `ConfirmDialog stacked`, denn ein Button hält seinen Text auf einer Zeile. Begrenze die Skalierung mit `maxFontSizeMultiplier` nur bei kurzen Beschriftungen in einer festen Leiste, nie bei Lesetext.
+
 ## Overlays sorgfältig behandeln
 
 Gemeinsame Sheets und Dialoge unterstützen Schließen über den Hintergrund, Android-Zurück und die iOS-Escape-Geste für Bedienungshilfen. Fokussiere bei Bedarf das relevante Feld über `onShow`. Stelle den Fokus auf das auslösende Bedienelement zurück, wenn dein Navigationsablauf das erfordert. Prüfe Fokusreihenfolge und Schließen mit VoiceOver und TalkBack in deiner App.
 
 ## Darstellungseinstellungen berücksichtigen
 
-Verwende kontrastreiche Vordergrund-Hintergrund-Paare. Teste helle und dunkle Themes einschließlich der Android-Systempalette. Liquid-Glass-Flächen werden bei reduzierter Transparenz undurchsichtig dargestellt. Die Bewegungsanpassung hängt von der Komponente ab: Ladefeedback kann aktiv bleiben, während dekorative Formwechsel reduziert werden.
+Verwende kontrastreiche Vordergrund-Hintergrund-Paare. Teste helle und dunkle Themes einschließlich der Android-Systempalette. Liquid-Glass-Flächen werden bei reduzierter Transparenz undurchsichtig dargestellt. Die Bewegungsanpassung hängt von der Komponente ab: Ladefeedback kann aktiv bleiben, während dekorative Formwechsel reduziert werden. Verwende für eigene Animationen `useReducedMotion()` und zeige ihre Aussage auch ohne sie; siehe [Bewegung](/de/docs/foundations/motion). Fortschritt oder ein Zustand darf nie allein an einem Balken, einer Farbe oder einer Bewegung hängen: Stelle die Zahl oder das Wort daneben.
 
 ## Eine hilfreiche Abschlussprüfung
 

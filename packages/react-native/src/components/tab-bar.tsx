@@ -10,9 +10,9 @@ import {
   useIsolinePlatform,
   useThemeColors,
   useHaptics,
+  useMotion,
   type MaterialOptions,
 } from '../provider.tsx';
-import { spatial } from '../motion.ts';
 import { Pressable } from './pressable.tsx';
 import { Text } from './text.tsx';
 import type { IconProps } from './icons.tsx';
@@ -55,10 +55,11 @@ export function TabBar<T extends string>({
   const visualIndex = I18nManager.isRTL
     ? items.length - 1 - Math.max(0, index)
     : Math.max(0, index);
+  const { spatial } = useMotion();
   const position = useSharedValue(visualIndex);
   React.useEffect(() => {
     position.value = withSpring(visualIndex, spatial.default);
-  }, [visualIndex, position]);
+  }, [visualIndex, position, spatial]);
   const segment = items.length ? Math.max(0, width - 8) / items.length : 0;
   const motion = useAnimatedStyle(() => ({
     transform: [{ translateX: position.value * segment }],

@@ -297,9 +297,9 @@
     "titleDe": "Listeneintrag",
     "description": "Compose general-purpose rows with leading content and trailing actions.",
     "descriptionDe": "Allgemeine Zeilen mit führendem Inhalt und nachgelagerten Aktionen zusammensetzen.",
-    "props": "title;description;leading;trailing;onPress;disabled;selected;style",
-    "guidance": "A row without `onPress` is a static container and can contain independent trailing controls. A row with `onPress` is one button: use decorative leading/trailing content, not nested interactive elements. `disabled` prevents that row action; `selected` changes its surface and accessible state. Long titles and descriptions wrap. `className` and `style` apply to the row.",
-    "guidanceDe": "Ohne `onPress` ist die Zeile ein statischer Container und darf unabhängige Aktionen enthalten. Mit `onPress` ist sie ein Button: führende und nachgelagerte Inhalte dekorativ halten, keine interaktiven Elemente verschachteln. `disabled` sperrt die Zeilenaktion; `selected` ändert Fläche und barrierefreien Zustand. Lange Texte umbrechen. `className` und `style` gelten für die Zeile."
+    "props": "title;description;leading;trailing;below;onPress;disabled;selected;style",
+    "guidance": "A row without `onPress` is a static container and can contain independent trailing controls. A row with `onPress` is one button: use decorative leading/trailing content, not nested interactive elements. `disabled` prevents that row action; `selected` changes its surface and accessible state. Long titles and descriptions wrap, and a trailing control that no longer fits beside them goes underneath. `below` sits under the words, for a progress bar or chips. Rows that belong together go into a `ListGroup`. `className` and `style` apply to the row.",
+    "guidanceDe": "Ohne `onPress` ist die Zeile ein statischer Container und darf unabhängige Aktionen enthalten. Mit `onPress` ist sie ein Button: führende und nachgelagerte Inhalte dekorativ halten, keine interaktiven Elemente verschachteln. `disabled` sperrt die Zeilenaktion; `selected` ändert Fläche und barrierefreien Zustand. Lange Texte umbrechen, und ein Element am Ende, das nicht mehr daneben passt, rückt darunter. `below` steht unter dem Text, etwa für Balken oder Chips. Zusammengehörige Zeilen kommen in eine `ListGroup`. `className` und `style` gelten für die Zeile."
   },
   {
     "slug": "skeleton",
@@ -348,5 +348,65 @@
     "props": "value;options;onChange;accessibilityLabel;label;placeholder;error;disabled;query;onQueryChange;loading;searchLabel;emptyLabel;material",
     "guidance": "Use for longer single-selection lists. `null` displays the placeholder. Local mode filters option labels without case sensitivity; disabled results cannot be selected. The sheet contains a bounded virtualized list. For remote search, supply both `query` and `onQueryChange`; `options` must then already contain the results. The app must debounce requests, cancel or ignore stale responses, and retain the selected option when changing results. `loading` replaces results; use localized `loadingLabel`, `searchLabel` and `emptyLabel`. `error` is a field error, not an automatic retry mechanism.",
     "guidanceDe": "Für längere Einfachauswahllisten. `null` zeigt den Platzhalter. Lokal werden Optionsbeschriftungen ohne Groß-/Kleinschreibung gefiltert; deaktivierte Treffer sind gesperrt. Das Sheet enthält eine begrenzte virtualisierte Liste. Für Serversuche `query` und `onQueryChange` gemeinsam liefern; `options` enthält dann bereits die Treffer. Die App muss Anfragen verzögern, veraltete Antworten ignorieren oder abbrechen und die ausgewählte Option beim Trefferwechsel behalten. `loading` ersetzt Treffer; `loadingLabel`, `searchLabel` und `emptyLabel` lokalisieren. `error` ist ein Feldfehler, kein automatischer Wiederholungsmechanismus."
+  },
+  {
+    "slug": "list-group",
+    "story": "list-group",
+    "exports": ["ListGroup"],
+    "title": "List group",
+    "titleDe": "Listengruppe",
+    "description": "Draw a few rows as one connected group of cards, without dividers or borders.",
+    "descriptionDe": "Einige Zeilen als eine zusammenhängende Kartengruppe zeigen, ohne Trennlinien und Rahmen.",
+    "props": "children;layout;style",
+    "guidance": "Every child becomes one card; the outer corners are large, the inner ones small. Falsy children are left out before the corners are worked out, so rows can depend on a condition. Pass a Reanimated `layout` transition such as `LinearTransition.duration(200)` when rows change height in place, and give the rows stable keys. `ListItem` fits inside: its `below` puts a bar or chips under the words, and a wide `trailing` control wraps under them when large text needs the room. The group renders all rows at once; for long lists use FlatList with `groupRounding(index, count)` and `RowGap`. On a settings screen use `SettingsGroup`, which adds the screen inset.",
+    "guidanceDe": "Jedes Kind wird eine Karte; die äußeren Ecken sind groß, die inneren klein. Leere Kinder (`null`, `false`) fallen weg, bevor die Ecken berechnet werden, Zeilen dürfen also von einer Bedingung abhängen. Ändern Zeilen an Ort und Stelle ihre Höhe, übergib eine Reanimated-Transition als `layout`, etwa `LinearTransition.duration(200)`, und gib den Zeilen stabile Keys. `ListItem` passt hinein: `below` setzt einen Balken oder Chips unter den Text, und ein breites `trailing`-Element bricht bei großer Schrift darunter um. Die Gruppe rendert alle Zeilen auf einmal; für lange Listen verwende FlatList mit `groupRounding(index, count)` und `RowGap`. Auf Einstellungsseiten übernimmt `SettingsGroup` zusätzlich den Seitenabstand."
+  },
+  {
+    "slug": "progress-bar",
+    "story": "progress-bar",
+    "exports": ["ProgressBar"],
+    "title": "Progress bar",
+    "titleDe": "Fortschrittsbalken",
+    "description": "Show progress that is a detail, as a thin flat bar.",
+    "descriptionDe": "Fortschritt als Detail zeigen, mit einem schmalen, flachen Balken.",
+    "props": "progress;accessibilityLabel;height;color;trackColor",
+    "guidance": "Use it in list rows, under titles, or where several bars share a screen; keep `WavyProgress` for the one progress a screen is about, and `LoadingIndicator` for an unknown duration. `progress` runs from 0 to 1 and is clamped; 0 of 0 shows as empty. The fill glides to a new value and never past it; under reduced motion it is simply there. Always show the numbers next to the bar, and pass an `accessibilityLabel` that says what is progressing.",
+    "guidanceDe": "Für Listenzeilen, unter Titeln oder wenn mehrere Balken auf einem Bildschirm stehen; `WavyProgress` bleibt dem einen Fortschritt vorbehalten, um den es auf dem Bildschirm geht, `LoadingIndicator` einer unbekannten Dauer. `progress` läuft von 0 bis 1 und wird begrenzt; 0 von 0 erscheint leer. Die Füllung gleitet zum neuen Wert und nie darüber hinaus; bei reduzierter Bewegung steht sie sofort dort. Zeige die Zahlen immer neben dem Balken und sage mit `accessibilityLabel`, was voranschreitet."
+  },
+  {
+    "slug": "step-indicator",
+    "story": "step-indicator",
+    "exports": ["StepIndicator"],
+    "title": "Step indicator",
+    "titleDe": "Schrittanzeige",
+    "description": "Show the position in a few steps, such as a welcome or a short form.",
+    "descriptionDe": "Die Position in wenigen Schritten zeigen, etwa bei einer Begrüßung oder einem kurzen Formular.",
+    "props": "step;count;accessibilityLabel",
+    "guidance": "`step` counts from 0. The current dot stretches into a pill, and those behind it stay filled. The dots are not buttons: give the screen its own Back and Continue actions. `accessibilityLabel` is required and says the position in words, such as “Step 2 of 4”, in the app's language. Suited to about seven steps at most; beyond that use text or a `ProgressBar`.",
+    "guidanceDe": "`step` zählt ab 0. Der aktuelle Punkt streckt sich zur Pille, die vorherigen bleiben gefüllt. Die Punkte sind keine Buttons: Der Bildschirm braucht eigene Aktionen für Zurück und Weiter. `accessibilityLabel` ist erforderlich und nennt die Position in Worten und in der Sprache der App, etwa „Schritt 2 von 4“. Geeignet für höchstens etwa sieben Schritte; darüber hinaus verwende Text oder einen `ProgressBar`."
+  },
+  {
+    "slug": "confirm-dialog",
+    "story": "confirm-dialog",
+    "exports": ["ConfirmDialog"],
+    "title": "Confirm dialog",
+    "titleDe": "Bestätigungsdialog",
+    "description": "Ask before something happens that is hard to take back.",
+    "descriptionDe": "Nachfragen, bevor etwas passiert, das sich schwer zurücknehmen lässt.",
+    "props": "visible;title;message;confirmLabel;cancelLabel;destructive;loading;stacked;onConfirm;onCancel;children",
+    "guidance": "Say in `message` what goes and what stays, and name the action in `confirmLabel` (“Delete”, not “OK”). `destructive` gives it the error color and leaves out the haptic tick. The app controls `visible`: close it in `onConfirm`, or set `loading` while the work runs and close it on success. While loading, neither the backdrop nor Back closes the dialog; show an error as `children`. Use `stacked` when translations are too long to share a row, especially on iOS, where actions in a row share its width equally. If an action can be undone, prefer doing it at once with an `UndoBar`. For anything beyond a question use `Dialog`.",
+    "guidanceDe": "Sage in `message`, was verschwindet und was bleibt, und benenne die Aktion in `confirmLabel` („Löschen“, nicht „OK“). `destructive` gibt ihr die Fehlerfarbe und lässt das haptische Signal weg. Die App steuert `visible`: Schließe den Dialog in `onConfirm`, oder setze während der Arbeit `loading` und schließe ihn nach Erfolg. Solange geladen wird, schließen ihn weder Hintergrund noch Zurück; einen Fehler zeigst du als `children`. `stacked` hilft, wenn Übersetzungen nicht nebeneinander passen, besonders unter iOS, wo sich Aktionen in einer Zeile die Breite gleichmäßig teilen. Lässt sich eine Aktion rückgängig machen, führe sie besser sofort aus und zeige eine `UndoBar`. Für mehr als eine Frage verwende `Dialog`."
+  },
+  {
+    "slug": "keyboard-scroll-view",
+    "story": "keyboard-scroll-view",
+    "exports": ["KeyboardScrollView"],
+    "title": "Keyboard scroll view",
+    "titleDe": "Scrollansicht mit Tastatur",
+    "description": "Keep the focused field above the keyboard on a scrolling screen.",
+    "descriptionDe": "Das fokussierte Feld auf einem scrollenden Bildschirm über der Tastatur halten.",
+    "props": "scrollOffset;contentContainerStyle;keyboardShouldPersistTaps;ref",
+    "guidance": "Use it as the scroll view of any screen with a text field. iOS insets it natively; on edge-to-edge Android it gives up the part the keyboard covers, so the system can scroll the field into view. It must reach the bottom of the screen; do not wrap it in `KeyboardAvoidingView` or `KeyboardInsetView`, and do not use it inside sheets or dialogs, which handle the keyboard themselves. Taps on buttons count while the keyboard is open. Pass a Reanimated shared value as `scrollOffset` to move a header with the page; it takes the place of `onScroll`. The browser preview cannot show the keyboard: check it on devices.",
+    "guidanceDe": "Verwende sie als Scrollansicht jedes Bildschirms mit Textfeld. iOS passt den Innenabstand nativ an; unter Android mit Edge-to-Edge gibt sie den von der Tastatur verdeckten Teil frei, damit das System das Feld ins Bild scrollen kann. Sie muss bis zum unteren Bildschirmrand reichen. Umschließe sie nicht mit `KeyboardAvoidingView` oder `KeyboardInsetView`, und verwende sie nicht in Sheets oder Dialogen, die sich selbst um die Tastatur kümmern. Buttons reagieren auch bei geöffneter Tastatur auf den ersten Tipp. Übergib einen Reanimated-Shared-Value als `scrollOffset`, um einen Kopfbereich mitzubewegen; er ersetzt `onScroll`. Die Browser-Vorschau zeigt keine Tastatur: Prüfe das Verhalten auf Geräten."
   }
 ]

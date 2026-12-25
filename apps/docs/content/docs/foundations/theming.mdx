@@ -31,6 +31,8 @@ export function AppTheme({ children }: { children: ReactNode }) {
 
 For a manual appearance setting, resolve your saved `light`, `dark`, or `system` choice in your app, then choose the theme. Your `StatusBar`, navigation header, and other app-level surfaces should use the same choice.
 
+Take the saved choice itself as the source, not NativeWind's `useColorScheme()`. NativeWind hands a chosen scheme to the system and only reports it once the system confirms, so an app set to dark can draw its first frames in light. The provider applies its theme to components and semantic classes in the same render and does not depend on that answer.
+
 ## Make a theme your own
 
 Start from a built-in theme so all required roles are present, then use `extendTheme`:

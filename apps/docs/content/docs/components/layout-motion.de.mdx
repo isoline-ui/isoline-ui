@@ -32,9 +32,11 @@ export function CustomCard({ onOpen }: { onOpen: () => void }) {
 }
 ```
 
+Mit `motion="calm"` am Provider lässt `useSquish()` die Größe unverändert. Ergänze `android_ripple` am Bedienelement, damit Android das Drücken weiterhin zeigt; das gemeinsame `Pressable` wird unter iOS blasser. Siehe [Bewegung](/de/docs/foundations/motion).
+
 ## Listenabstände
 
-Verwende `RowGap` als `ItemSeparatorComponent` einer React-Native-Liste, wenn du den gemeinsamen 3-dp-Abstand zwischen Karten möchtest:
+Verwende `RowGap` als `ItemSeparatorComponent` einer React-Native-Liste, wenn du den gemeinsamen 3-dp-Abstand zwischen Karten möchtest. Für wenige zusammengehörige Zeilen setzt [ListGroup](/de/docs/components/list-group) Abstände und Ecken selbst:
 
 ```tsx
 <FlatList data={items} renderItem={renderItem} ItemSeparatorComponent={RowGap} />

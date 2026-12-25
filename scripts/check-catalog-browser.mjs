@@ -9,13 +9,19 @@ export async function checkCatalog({ page, origin, base, name, eventually }) {
   if (page.url() === 'about:blank')
     await page.goto(`${origin}${base}/en/`, { waitUntil: 'networkidle' });
   const frame = () => page.frameLocator('.component-preview iframe').first();
-  async function visit(slug, locale = 'en', platform = 'ios', width = 375) {
+  async function visit(
+    slug,
+    locale = 'en',
+    platform = 'ios',
+    width = 375,
+    section = 'components',
+  ) {
     console.log(`${name}: catalog ${locale}/${slug} (${platform})`);
     try {
       await page.emulateMedia({ forcedColors: 'none', reducedMotion: 'no-preference' });
       await page.setViewportSize({ width, height: 1000 });
       await page.evaluate((p) => localStorage.setItem('isoline-preview-platform', p), platform);
-      await page.goto(`${origin}${base}/${locale}/docs/components/${slug}/`, {
+      await page.goto(`${origin}${base}/${locale}/docs/${section}/${slug}/`, {
         waitUntil: 'domcontentloaded',
       });
       const iframe = page.locator('.component-preview iframe').first();
@@ -134,6 +140,63 @@ export async function checkCatalog({ page, origin, base, name, eventually }) {
       await eventually(() => slider.getAttribute('aria-valuenow'), '5');
       await slider.click({ position: { x: 100, y: 22 } });
       assert.ok(Number(await slider.getAttribute('aria-valuenow')) > 5);
+      f = await visit('progress-bar', locale, platform);
+      const bar = f.getByRole('progressbar', {
+        name: t('Lessons done', 'Erledigte Lektionen'),
+      });
+      assert.equal(await bar.getAttribute('aria-valuenow'), '40');
+      await f
+        .getByRole('button', { name: t('Finish a lesson', 'Lektion abschließen') })
+        .click();
+      await eventually(() => bar.getAttribute('aria-valuenow'), '60');
+      const glide = () =>
+        bar.evaluate((el) => getComputedStyle(el.firstElementChild).transitionDuration);
+      await eventually(glide, '0.3s');
+      // Somebody turns the setting on while the page is open: no reload needed.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await eventually(glide, '0s');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await eventually(glide, '0.3s');
+      f = await visit('step-indicator', locale, platform);
+      await f.getByRole('button', { name: t('Continue', 'Weiter') }).click();
+      await f
+        .getByLabel(t('Step 2 of 4', 'Schritt 2 von 4'), { exact: true })
+        .first()
+        .waitFor();
+      f = await visit('confirm-dialog', locale, platform);
+      const ask = f.getByRole('button', { name: t('Delete list', 'Liste löschen') });
+      await ask.click();
+      const dialog = f.getByTestId('isoline-dialog-panel');
+      await dialog.getByRole('button', { name: t('Keep', 'Behalten'), exact: true }).click();
+      await eventually(() => dialog.count(), 0);
+      assert.equal(await f.getByText(t('List deleted.', 'Liste gelöscht.')).count(), 0);
+      await ask.click();
+      await dialog.getByRole('button', { name: t('Delete', 'Löschen'), exact: true }).click();
+      await f.getByText(t('List deleted.', 'Liste gelöscht.')).waitFor();
+      await eventually(() => dialog.count(), 0);
+      f = await visit('motion', locale, platform, 375, 'foundations');
+      const press = f.getByRole('button', { name: t('Press and hold', 'Gedrückt halten') });
+      const look = () =>
+        press.evaluate((el) => {
+          const { borderRadius, transform } = getComputedStyle(el);
+          return `${borderRadius} ${transform === 'none' ? 'matrix(1, 0, 0, 1, 0, 0)' : transform}`;
+        });
+      const held = async () => {
+        const rest = await look();
+        await press.hover();
+        await page.mouse.down();
+        await page.waitForTimeout(150);
+        const down = await look();
+        await page.mouse.up();
+        return down !== rest;
+      };
+      assert.equal(await held(), platform === 'android', 'expressive press');
+      await f.getByRole('radio', { name: t('Calm', 'Ruhig'), exact: true }).click();
+      await eventually(
+        () => f.getByRole('radio', { name: t('Calm', 'Ruhig'), exact: true }).isChecked(),
+        true,
+      );
+      assert.equal(await held(), false, 'calm press');
       f = await visit('color-picker', locale, platform);
       const teal = f.getByRole('radio', { name: t('Teal', 'Türkis'), exact: true });
       await teal.click();

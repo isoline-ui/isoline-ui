@@ -10,13 +10,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DialogActionContext } from './dialog-context.ts';
 import { Pressable } from './pressable.tsx';
-import { effects, spatial } from '../motion.ts';
+import { effects } from '../motion.ts';
 import {
   Surface,
   type MaterialOptions,
   ThemeScope,
   useThemeColors,
   useIsolinePlatform,
+  useMotion,
   elevation,
 } from '../provider.tsx';
 import { useReducedMotion } from '../reduced-motion.ts';
@@ -32,6 +33,7 @@ const SCRIM_FADE_MS = 120;
  */
 function useDialogTransition(visible: boolean, preserveOpacity: boolean) {
   const reducedMotion = useReducedMotion();
+  const { spatial } = useMotion();
   const dim = useSharedValue(0);
   const scale = useSharedValue(0.85);
   const opacity = useSharedValue(0);
@@ -49,7 +51,7 @@ function useDialogTransition(visible: boolean, preserveOpacity: boolean) {
     dim.value = 0;
     scale.value = 0.85;
     opacity.value = 0;
-  }, [dim, scale, opacity, reducedMotion, visible]);
+  }, [dim, scale, opacity, reducedMotion, spatial, visible]);
 
   const scrimStyle = useAnimatedStyle(() => ({ opacity: dim.value }));
   const panelStyle = useAnimatedStyle(() => ({
@@ -203,12 +205,32 @@ export function Dialog({
   );
 }
 
-/** A dialog's row of text actions, right-aligned per M3. */
-export function DialogActions({ children }: { children: React.ReactNode }) {
+export interface DialogActionsProps {
+  children: React.ReactNode;
+  /**
+   * One action above the other at full width, for labels too long to share a
+   * row. List the main action first.
+   */
+  stacked?: boolean;
+}
+
+/**
+ * A dialog's row of text actions, right-aligned per M3. Actions that do not fit
+ * beside each other wrap instead of running off the panel.
+ */
+export function DialogActions({ children, stacked = false }: DialogActionsProps) {
   const ios = useIsolinePlatform() === 'ios';
   return (
-    <DialogActionContext.Provider value={ios}>
-      <View className={ios ? 'flex-row justify-center' : 'flex-row justify-end gap-2'}>
+    <DialogActionContext.Provider value={ios && !stacked}>
+      <View
+        className={
+          stacked
+            ? 'gap-2'
+            : ios
+              ? 'flex-row justify-center'
+              : 'flex-row flex-wrap justify-end gap-2'
+        }
+      >
         {children}
       </View>
     </DialogActionContext.Provider>

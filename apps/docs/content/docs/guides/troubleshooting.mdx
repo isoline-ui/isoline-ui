@@ -15,6 +15,18 @@ Put the provider around the screen tree. Call theme hooks in a descendant compon
 
 Pass the result of `useSystemTheme` to the provider. Hard-coded colors do not change automatically; use semantic classes or `useThemeColors()` for native properties.
 
+## The app opens in the wrong light or dark theme
+
+Resolve the scheme from your saved setting, not from NativeWind's `useColorScheme()`, which waits for the system to confirm a chosen scheme. See [Themes and dark mode](/en/docs/foundations/theming).
+
+## The keyboard covers a field
+
+Scroll the screen in a [KeyboardScrollView](/en/docs/components/keyboard-scroll-view). Edge-to-edge Android does not shrink the window for the keyboard. Remove any `KeyboardAvoidingView` around it, or the space is taken twice.
+
+## Controls bounce more than you want
+
+Pass `motion="calm"` to the provider instead of patching springs. See [Motion](/en/docs/foundations/motion).
+
 ## Cyan uses the wrong font
 
 Load the [Cyan fonts](/en/docs/foundations/typography) or override the font families. Check the exact registered names and handle loading errors.

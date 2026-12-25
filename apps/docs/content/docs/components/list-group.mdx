@@ -1,0 +1,95 @@
+---
+title: 'List group'
+description: 'Draw a few rows as one connected group of cards, without dividers or borders.'
+---
+
+<ComponentPreview kind="catalog-list-group" />
+
+Draw a few rows as one connected group of cards, without dividers or borders.
+
+## Usage and states
+
+Every child becomes one card; the outer corners are large, the inner ones small. Falsy children are left out before the corners are worked out, so rows can depend on a condition. Pass a Reanimated `layout` transition such as `LinearTransition.duration(200)` when rows change height in place, and give the rows stable keys. `ListItem` fits inside: its `below` puts a bar or chips under the words, and a wide `trailing` control wraps under them when large text needs the room. The group renders all rows at once; for long lists use FlatList with `groupRounding(index, count)` and `RowGap`. On a settings screen use `SettingsGroup`, which adds the screen inset.
+
+## Complete example
+
+The demo and this example use the same implementation. Reuse the existing provider when integrating this into an app.
+
+```tsx title="ListgroupExample.tsx"
+import * as React from 'react';
+import { View, ScrollView } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import * as UI from '@isoline-ui/react-native';
+
+type StoryProps = { de?: boolean };
+
+function ListGroupExample({ de = false }: StoryProps) {
+  const [archived, setArchived] = React.useState(false);
+  const t = (en: string, german: string) => (de ? german : en);
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.ListGroup>
+        <UI.ListItem
+          title={t('Spanish', 'Spanisch')}
+          description={t('3 of 10 lessons', '3 von 10 Lektionen')}
+          below={<UI.ProgressBar progress={0.3} />}
+          onPress={() => {}}
+        />
+        <UI.ListItem
+          title={t('Reminders', 'Erinnerungen')}
+          trailing={<UI.Button size="s" variant="tonal" label={t('Set up', 'Einrichten')} />}
+        />
+        {archived ? (
+          <UI.ListItem title={t('Archived course', 'Archivierter Kurs')} onPress={() => {}} />
+        ) : null}
+      </UI.ListGroup>
+      <UI.Button
+        variant="ghost"
+        label={
+          archived
+            ? t('Hide archived', 'Archivierte ausblenden')
+            : t('Show archived', 'Archivierte anzeigen')
+        }
+        onPress={() => setArchived(!archived)}
+      />
+    </View>
+  );
+}
+
+export function Example() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <UI.IsolineProvider theme={UI.themes.violet.light}>
+          <ListGroupExample de={false} />
+        </UI.IsolineProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
+
+## API
+
+Public components: `ListGroup`.
+
+Check large text, disabled states and VoiceOver/TalkBack in the native screen. Browser demos do not replace device tests.
+
+{/* generated-api:start */}
+
+## Complete props reference
+
+Generated from the public TypeScript API; CI checks these tables for drift. “—” means no explicit default in the component function. The sections above explain use cases and state-dependent behavior.
+
+### ListGroup
+
+| Prop | Type | Required | Default | Behavior |
+| --- | --- | --- | --- | --- |
+| `children` | `React.ReactNode` | yes | — | One card per child. Falsy children are left out before corners are worked out. |
+| `layout` | `LinearTransition` | optional | — | A Reanimated layout transition, for rows that change height in place: they and the cards below slide instead of jumping. Give the rows stable keys. |
+| `style` | `StyleProp<ViewStyle>` | optional | — | — |
+
+[Type definition and implementation](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/list-group.tsx)
+
+{/* generated-api:end */}

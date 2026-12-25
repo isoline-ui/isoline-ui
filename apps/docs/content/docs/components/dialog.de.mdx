@@ -11,6 +11,8 @@ iOS verwendet einen kompakten, abgerundeten Dialog mit zentrierten Textaktionen;
 
 ## Ein Bestätigungsdialog
 
+Für eine einfache Frage mit zwei Antworten bringt [ConfirmDialog](/de/docs/components/confirm-dialog) Layout, Ladezustand und Warnfarbe mit. Baue einen eigenen, wenn mehr nötig ist:
+
 ```tsx
 import { useState } from 'react';
 import { Button, Dialog, DialogActions, Text } from '@isoline-ui/react-native';
@@ -47,17 +49,18 @@ Der Dialoginhalt kann bei Bedarf scrollen und berücksichtigt Safe Areas. Für e
 
 Der Dialog ruft beim Tippen auf den Hintergrund und bei plattformspezifischem Schließen deinen Callback auf. `dismissible={false}` verhindert Schließen über Hintergrund, Android Back und Accessibility Escape. Explizite App-Aktionen können weiterhin schließen. Behandle `onClose` in deiner App passend, wenn sonst ungespeicherte Arbeit verloren ginge, und biete klare Aktionen an.
 
-Deaktiviere bei asynchroner Arbeit den Absenden-Button während der Anfrage, zeige Fehler an und schließe erst nach Erfolg. `DialogActions` ordnet die Aktionen an. Es sendet und schließt nicht selbst.
+Deaktiviere bei asynchroner Arbeit den Absenden-Button während der Anfrage, zeige Fehler an und schließe erst nach Erfolg. `DialogActions` ordnet die Aktionen an. Es sendet und schließt nicht selbst. Unter Android brechen Aktionen um, die nicht nebeneinander passen; unter iOS teilen sie sich die Zeile gleichmäßig. Mit `stacked` stehen sie bei langen Beschriftungen untereinander, die wichtigste zuerst.
 
 ## Eigenschaften
 
-| Eigenschaft              | Typ / Standard          | Verwendung                                                 |
-| ------------------------ | ----------------------- | ---------------------------------------------------------- |
-| `visible`                | `boolean · required`    | Ob der Dialog sichtbar ist.                                |
-| `onClose`                | `() => void · required` | Schließe den Dialog in deinem App-Zustand.                 |
-| `onShow`                 | `() => void`            | Fokussiere ein Eingabefeld, sobald das Modal sichtbar ist. |
-| `children`               | `ReactNode · required`  | Überschrift, Inhalt und Aktionen.                          |
-| `DialogActions.children` | `ReactNode`             | Platziere Aktionsbuttons in der gemeinsamen Aktionszeile.  |
+| Eigenschaft              | Typ / Standard             | Verwendung                                                 |
+| ------------------------ | -------------------------- | ---------------------------------------------------------- |
+| `visible`                | `boolean · required`       | Ob der Dialog sichtbar ist.                                |
+| `onClose`                | `() => void · required`    | Schließe den Dialog in deinem App-Zustand.                 |
+| `onShow`                 | `() => void`               | Fokussiere ein Eingabefeld, sobald das Modal sichtbar ist. |
+| `children`               | `ReactNode · required`     | Überschrift, Inhalt und Aktionen.                          |
+| `DialogActions.children` | `ReactNode`                | Platziere Aktionsbuttons in der gemeinsamen Aktionszeile.  |
+| `DialogActions.stacked`  | `boolean · default: false` | Aktionen untereinander anordnen.                           |
 
 ## Materialoptionen
 
@@ -95,6 +98,7 @@ Aus der öffentlichen TypeScript-API erzeugt; CI prüft diese Tabellen auf Ände
 | Prop | Typ | Pflicht | Default | Verhalten |
 | --- | --- | --- | --- | --- |
 | `children` | `React.ReactNode` | ja | — | — |
+| `stacked` | `boolean` | optional | `false` | One action above the other at full width, for labels too long to share a row. List the main action first. |
 
 [Typdefinition und Implementierung](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/dialog.tsx)
 

@@ -1,4 +1,11 @@
-import { ReduceMotion, useReducedMotion } from 'react-native-reanimated';
+import * as React from 'react';
+import { AccessibilityInfo } from 'react-native';
+import {
+  ReduceMotion,
+  useReducedMotion as useReducedMotionAtStart,
+} from 'react-native-reanimated';
+
+import { followSetting } from './motion-preference.ts';
 
 /**
  * Honouring "Remove animations".
@@ -32,7 +39,28 @@ import { ReduceMotion, useReducedMotion } from 'react-native-reanimated';
  * because Reanimated has no way to know they are decorative.
  */
 
-export { useReducedMotion };
+let setting: ReturnType<typeof followSetting> | undefined;
+
+/**
+ * Whether the system asks for less motion, followed while the app runs.
+ *
+ * Reanimated's own hook knows the answer as of the app's start: right on the
+ * first frame, but deaf to somebody who turns the setting on because a screen
+ * is moving too much. This one starts from it and then listens. Reanimated's
+ * default for a single animation (`ReduceMotion.System`) still goes by the
+ * start, so a decision that matters is made with this hook.
+ */
+export function useReducedMotion(): boolean {
+  const atStart = useReducedMotionAtStart();
+  setting ??= followSetting({
+    initial: atStart,
+    ask: () => AccessibilityInfo.isReduceMotionEnabled(),
+    listen: (changed) => {
+      AccessibilityInfo.addEventListener('reduceMotionChanged', changed);
+    },
+  });
+  return React.useSyncExternalStore(setting.subscribe, setting.get, () => atStart);
+}
 
 /**
  * For an animation that carries information rather than polish.

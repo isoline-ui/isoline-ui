@@ -17,8 +17,7 @@ import {
   useHaptics,
 } from '../provider.tsx';
 import { corner } from '../shape.ts';
-import { spatial } from '../motion.ts';
-import { useRipple, useThemeColors } from '../provider.tsx';
+import { useMotion, useRipple, useThemeColors } from '../provider.tsx';
 import { cn } from '../utils.ts';
 
 /**
@@ -206,11 +205,12 @@ function GroupButton<T extends string>({
   const outer = corner.extraLarge;
   const inner = corner.small;
 
+  const { spatial, pressMotion } = useMotion();
   const shape = useSharedValue(selected ? 1 : 0);
 
   React.useEffect(() => {
     shape.value = withSpring(selected ? 1 : 0, spatial.default);
-  }, [selected, shape]);
+  }, [selected, shape, spatial]);
 
   // In compact mode, unselected buttons hug their icon+badge content instead
   // of sharing the row evenly, so the freed width goes to the selected
@@ -221,7 +221,7 @@ function GroupButton<T extends string>({
       return { flexGrow: withSpring(grow, spatial.default), flexShrink: grow };
     }
 
-    const distance = pressed.value < 0 ? 99 : Math.abs(pressed.value - index);
+    const distance = pressed.value < 0 || !pressMotion ? 99 : Math.abs(pressed.value - index);
 
     const flex = distance === 0 ? 1 + PRESS_GROWTH : distance === 1 ? 1 - NEIGHBOUR_SQUEEZE : 1;
 

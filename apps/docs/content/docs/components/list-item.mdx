@@ -9,7 +9,7 @@ Compose general-purpose rows with leading content and trailing actions.
 
 ## Usage and states
 
-A row without `onPress` is a static container and can contain independent trailing controls. A row with `onPress` is one button: use decorative leading/trailing content, not nested interactive elements. `disabled` prevents that row action; `selected` changes its surface and accessible state. Long titles and descriptions wrap. `className` and `style` apply to the row.
+A row without `onPress` is a static container and can contain independent trailing controls. A row with `onPress` is one button: use decorative leading/trailing content, not nested interactive elements. `disabled` prevents that row action; `selected` changes its surface and accessible state. Long titles and descriptions wrap, and a trailing control that no longer fits beside them goes underneath. `below` sits under the words, for a progress bar or chips. Rows that belong together go into a `ListGroup`. `className` and `style` apply to the row.
 
 ## Complete example
 
@@ -74,6 +74,7 @@ Generated from the public TypeScript API; CI checks these tables for drift. “�
 | `description` | `string` | optional | — | — |
 | `leading` | `React.ReactNode` | optional | — | — |
 | `trailing` | `React.ReactNode` | optional | — | — |
+| `below` | `React.ReactNode` | optional | — | Under the words, in line with them: a progress bar, a row of chips. |
 | `onPress` | `() => void` | optional | — | — |
 | `disabled` | `boolean` | optional | — | — |
 | `selected` | `boolean` | optional | — | — |
