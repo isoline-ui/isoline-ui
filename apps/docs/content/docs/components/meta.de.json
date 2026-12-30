@@ -62,6 +62,8 @@
     "progress-bar",
     "step-indicator",
     "confirm-dialog",
-    "keyboard-scroll-view"
+    "keyboard-scroll-view",
+    "floating-bar",
+    "tool-tip"
   ]
 }

@@ -1,0 +1,171 @@
+---
+title: 'Floating bar'
+description: 'Three to five plain icons in one floating pill, for an app''s pages or a screen''s tools.'
+---
+
+<ComponentPreview kind="catalog-floating-bar" />
+
+Three to five plain icons in one floating pill, for an app's pages or a screen's tools.
+
+## Usage and states
+
+The bar writes no words, so give every item a clear `label`: screen readers read it, and it shows while the icon is held, hovered or focused by keyboard. If people need the words in view, use `TabBar`; for buttons of different widths, `Toolbar`. Set `role="tab"` where one item is always in use. At most one item is `prominent`. An active icon gets `fill`, so it can draw itself solid; an icon that ignores it still stands on the pill. `above` puts the options of the item in use into the same box, and `tip` a sentence over one item. The bar grows upwards for both, so place it by its lower edge. The app keeps position, safe area and routing; leave `FLOATING_BAR_HEIGHT` and the gap free under scrolling content. In a browser the bar is one Tab stop: arrows, Home and End move, Enter and Space pick.
+
+## Complete example
+
+The demo and this example use the same implementation. Reuse the existing provider when integrating this into an app.
+
+```tsx title="FloatingbarExample.tsx"
+import * as React from 'react';
+import { View, ScrollView } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import * as UI from '@isoline-ui/react-native';
+
+type StoryProps = { de?: boolean };
+
+function FloatingBarExample({ de = false }: StoryProps) {
+  const t = (en: string, german: string) => (de ? german : en);
+  const [page, setPage] = React.useState('home');
+  const [tip, setTip] = React.useState(true);
+  const [grid, setGrid] = React.useState('list');
+  const [status, setStatus] = React.useState('');
+  // Your own icon library takes this place.
+  const [icons] = React.useState(() => {
+    const draw = (path: string) =>
+      function Icon({ size = 24, color = '#000', fill = 'none' }: UI.IconProps) {
+        return (
+          <Svg width={size} height={size} viewBox="0 0 24 24">
+            <Path d={path} fill={fill} stroke={color} strokeWidth={2} strokeLinejoin="round" />
+          </Svg>
+        );
+      };
+    return {
+      home: draw('M4 11 12 4l8 7v9H4z'),
+      saved: draw('M6 4h12v16l-6-4-6 4z'),
+      inbox: draw('M4 6h16v12H4z'),
+      add: draw('M12 5v14M5 12h14'),
+    };
+  });
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.Text variant="heading">{t('Your collection', 'Deine Sammlung')}</UI.Text>
+      <UI.Text accessibilityLiveRegion="polite">
+        {status || t('Pick a page below.', 'Wähle unten eine Seite.')}
+      </UI.Text>
+      <View style={{ minHeight: 200, justifyContent: 'flex-end' }}>
+        <UI.FloatingBar
+          role="tab"
+          accessibilityLabel={t('Pages', 'Seiten')}
+          tip={
+            tip
+              ? {
+                  item: 'saved',
+                  text: t('What you keep is here.', 'Hier liegt, was du behältst.'),
+                  onClose: () => setTip(false),
+                }
+              : null
+          }
+          above={
+            page === 'saved' ? (
+              <View style={{ padding: 10, paddingBottom: 2 }}>
+                <UI.ButtonGroup
+                  value={grid}
+                  onChange={setGrid}
+                  items={[
+                    { id: 'list', label: t('List', 'Liste') },
+                    { id: 'grid', label: t('Grid', 'Raster') },
+                  ]}
+                />
+              </View>
+            ) : null
+          }
+          items={[
+            {
+              id: 'home',
+              icon: icons.home,
+              label: t('Home', 'Start'),
+              active: page === 'home',
+              onPress: () => setPage('home'),
+            },
+            {
+              id: 'saved',
+              icon: icons.saved,
+              label: t('Saved', 'Gemerkt'),
+              active: page === 'saved',
+              onPress: () => {
+                setPage('saved');
+                setTip(false);
+              },
+            },
+            {
+              id: 'inbox',
+              icon: icons.inbox,
+              label: t('Inbox', 'Eingang'),
+              badge: 3,
+              active: page === 'inbox',
+              onPress: () => setPage('inbox'),
+            },
+            {
+              id: 'add',
+              icon: icons.add,
+              label: t('Add item', 'Eintrag hinzufügen'),
+              prominent: true,
+              onPress: () => setStatus(t('Item added', 'Eintrag hinzugefügt')),
+            },
+          ]}
+        />
+      </View>
+    </View>
+  );
+}
+
+export function Example() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <UI.IsolineProvider theme={UI.themes.violet.light}>
+          <FloatingBarExample de={false} />
+        </UI.IsolineProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
+
+## API
+
+Public components: `FloatingBar`.
+
+Check large text, disabled states and VoiceOver/TalkBack in the native screen. Browser demos do not replace device tests.
+
+Compare glass, solid fallbacks and backdrop content: [Picker and floating materials](/en/docs/components/overlay-materials).
+
+{/* generated-api:start */}
+
+## Complete props reference
+
+Generated from the public TypeScript API; CI checks these tables for drift. “—” means no explicit default in the component function. The sections above explain use cases and state-dependent behavior.
+
+### FloatingBar
+
+| Prop | Type | Required | Default | Behavior |
+| --- | --- | --- | --- | --- |
+| `items` | `readonly FloatingBarItem[]` | yes | — | Three to five; each needs room for a finger. |
+| `role` | `'button' \| 'tab'` | optional | `'button'` | 'tab' where one of the items is always in use: pages, or the tools of a canvas. |
+| `above` | `React.ReactNode` | optional | — | Options of the item in use, in the same box over the icons: the bar grows upwards. |
+| `tip` | `FloatingBarTip \| null` | optional | — | A sentence over the bar about one of its items. |
+| `accent` | `'primary' \| 'tertiary'` | optional | `'primary'` | The colour role of the prominent item and the badges. |
+| `accessibilityLabel` | `string` | optional | — | — |
+| `onLayout` | `ViewProps['onLayout']` | optional | — | Of the bar itself, with its options and without its tip. |
+| `style` | `StyleProp<ViewStyle>` | optional | — | — |
+| `material` | `'auto' \| 'glass' \| 'solid'` | optional | `'auto'` | — |
+| `glassStyle` | `'regular' \| 'clear'` | optional | — | — |
+| `tintColor` | `string` | optional | — | — |
+| `fallbackColor` | `string` | optional | — | — |
+| `interactive` | `boolean` | optional | `true` | Enables material interaction, not an action handler. |
+
+[Type definition and implementation](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/floating-bar.tsx)
+
+{/* generated-api:end */}

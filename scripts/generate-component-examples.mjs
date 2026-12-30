@@ -86,10 +86,12 @@ for (const entry of catalog)
     const adapterImport = usesMaterialAdapter
       ? "import { MaterialSurface, MaterialGroup } from '@isoline-ui/native';\n"
       : '';
+    const svgImport =
+      entry.story === 'floating-bar' ? "import Svg, { Path } from 'react-native-svg';\n" : '';
     const adapterProps = usesMaterialAdapter
       ? ' surfaceComponent={MaterialSurface} surfaceGroupComponent={MaterialGroup}'
       : '';
-    const snippet = `import * as React from 'react';\nimport { View, ScrollView } from 'react-native';\nimport { SafeAreaProvider } from 'react-native-safe-area-context';\nimport { GestureHandlerRootView } from 'react-native-gesture-handler';\nimport * as UI from '@isoline-ui/react-native';\n${adapterImport}\ntype StoryProps = { de?: boolean };\n\n${fn}\n\nexport function Example() {\n  return (\n    <GestureHandlerRootView style={{ flex: 1 }}>\n    <SafeAreaProvider>\n      <UI.IsolineProvider theme={UI.themes.violet.light}${adapterProps}>\n        <${stories[entry.story]} de={${de}} />\n      </UI.IsolineProvider>\n    </SafeAreaProvider>\n    </GestureHandlerRootView>\n  );\n}\n`;
+    const snippet = `import * as React from 'react';\nimport { View, ScrollView } from 'react-native';\n${svgImport}import { SafeAreaProvider } from 'react-native-safe-area-context';\nimport { GestureHandlerRootView } from 'react-native-gesture-handler';\nimport * as UI from '@isoline-ui/react-native';\n${adapterImport}\ntype StoryProps = { de?: boolean };\n\n${fn}\n\nexport function Example() {\n  return (\n    <GestureHandlerRootView style={{ flex: 1 }}>\n    <SafeAreaProvider>\n      <UI.IsolineProvider theme={UI.themes.violet.light}${adapterProps}>\n        <${stories[entry.story]} de={${de}} />\n      </UI.IsolineProvider>\n    </SafeAreaProvider>\n    </GestureHandlerRootView>\n  );\n}\n`;
     const formattedSnippet = await prettier.format(snippet, {
       ...formatting,
       parser: 'typescript',

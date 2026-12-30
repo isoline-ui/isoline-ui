@@ -123,6 +123,44 @@ export async function checkCatalog({ page, origin, base, name, eventually }) {
         name: t('Mixed selection', 'Teilweise ausgewählt'),
         exact: true,
       });
+      f = await visit('floating-bar', locale, platform);
+      const barItem = (role, en, german) =>
+        f.getByRole(role, { name: t(en, german), exact: true });
+      const home = barItem('tab', 'Home', 'Start');
+      const saved = barItem('tab', 'Saved', 'Gemerkt');
+      const add = barItem('button', 'Add item', 'Eintrag hinzufügen');
+      assert.equal(await home.getAttribute('aria-selected'), 'true');
+      await barItem('tab', 'Inbox, 3', 'Eingang, 3').waitFor();
+      const barTip = f.getByText(t('What you keep is here.', 'Hier liegt, was du behältst.'));
+      const bubble = await barTip.boundingBox();
+      const icon = await saved.boundingBox();
+      assert.ok(bubble.y + bubble.height <= icon.y, 'a tip stands over the bar');
+      const aim = icon.x + icon.width / 2;
+      assert.ok(bubble.x < aim && bubble.x + bubble.width > aim, 'over its own item');
+      await f.getByRole('button', { name: t('Close', 'Schließen'), exact: true }).click();
+      await eventually(() => barTip.count(), 0);
+      // Arrows only move and name the item; Space picks it, and its options unfold above.
+      await home.focus();
+      await home.press('ArrowRight');
+      await eventually(() => saved.evaluate((el) => el === document.activeElement), true);
+      assert.equal(await home.getAttribute('aria-selected'), 'true');
+      await f.getByText(t('Saved', 'Gemerkt'), { exact: true }).waitFor();
+      await saved.press('Space');
+      await eventually(() => saved.getAttribute('aria-selected'), 'true');
+      const option = f.getByText(t('Grid', 'Raster'), { exact: true });
+      await option.waitFor();
+      await eventually(() => f.getByText(t('Saved', 'Gemerkt'), { exact: true }).count(), 0);
+      assert.ok((await option.boundingBox()).y < (await saved.boundingBox()).y);
+      await saved.press('End');
+      await eventually(() => add.evaluate((el) => el === document.activeElement), true);
+      await add.press('Enter');
+      await f.getByText(t('Item added', 'Eintrag hinzugefügt'), { exact: true }).waitFor();
+      f = await visit('tool-tip', locale, platform);
+      const sortTip = f.getByText(t('Sorts by the date added.', 'Sortiert nach dem Datum.'));
+      await f.getByRole('button', { name: t('Close', 'Schließen'), exact: true }).click();
+      await eventually(() => sortTip.count(), 0);
+      await f.getByRole('button', { name: t('Sort', 'Sortieren'), exact: true }).click();
+      await sortTip.waitFor();
       f = await visit('switch', locale, platform);
       const toggle = f.getByRole('switch').first();
       const original = await toggle.isChecked();

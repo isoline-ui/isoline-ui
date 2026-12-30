@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { View, ScrollView } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import * as UI from '@isoline-ui/react-native';
 
 type StoryProps = { de?: boolean };
@@ -1567,6 +1568,137 @@ export function MotionExample({ de = false }: StoryProps) {
     </UI.IsolineProvider>
   );
 }
+export function FloatingBarExample({ de = false }: StoryProps) {
+  const t = (en: string, german: string) => (de ? german : en);
+  const [page, setPage] = React.useState('home');
+  const [tip, setTip] = React.useState(true);
+  const [grid, setGrid] = React.useState('list');
+  const [status, setStatus] = React.useState('');
+  // Your own icon library takes this place.
+  const [icons] = React.useState(() => {
+    const draw = (path: string) =>
+      function Icon({ size = 24, color = '#000', fill = 'none' }: UI.IconProps) {
+        return (
+          <Svg width={size} height={size} viewBox="0 0 24 24">
+            <Path d={path} fill={fill} stroke={color} strokeWidth={2} strokeLinejoin="round" />
+          </Svg>
+        );
+      };
+    return {
+      home: draw('M4 11 12 4l8 7v9H4z'),
+      saved: draw('M6 4h12v16l-6-4-6 4z'),
+      inbox: draw('M4 6h16v12H4z'),
+      add: draw('M12 5v14M5 12h14'),
+    };
+  });
+  return (
+    <View style={{ gap: 16 }}>
+      <UI.Text variant="heading">{t('Your collection', 'Deine Sammlung')}</UI.Text>
+      <UI.Text accessibilityLiveRegion="polite">
+        {status || t('Pick a page below.', 'Wähle unten eine Seite.')}
+      </UI.Text>
+      <View style={{ minHeight: 200, justifyContent: 'flex-end' }}>
+        <UI.FloatingBar
+          role="tab"
+          accessibilityLabel={t('Pages', 'Seiten')}
+          tip={
+            tip
+              ? {
+                  item: 'saved',
+                  text: t('What you keep is here.', 'Hier liegt, was du behältst.'),
+                  onClose: () => setTip(false),
+                }
+              : null
+          }
+          above={
+            page === 'saved' ? (
+              <View style={{ padding: 10, paddingBottom: 2 }}>
+                <UI.ButtonGroup
+                  value={grid}
+                  onChange={setGrid}
+                  items={[
+                    { id: 'list', label: t('List', 'Liste') },
+                    { id: 'grid', label: t('Grid', 'Raster') },
+                  ]}
+                />
+              </View>
+            ) : null
+          }
+          items={[
+            {
+              id: 'home',
+              icon: icons.home,
+              label: t('Home', 'Start'),
+              active: page === 'home',
+              onPress: () => setPage('home'),
+            },
+            {
+              id: 'saved',
+              icon: icons.saved,
+              label: t('Saved', 'Gemerkt'),
+              active: page === 'saved',
+              onPress: () => {
+                setPage('saved');
+                setTip(false);
+              },
+            },
+            {
+              id: 'inbox',
+              icon: icons.inbox,
+              label: t('Inbox', 'Eingang'),
+              badge: 3,
+              active: page === 'inbox',
+              onPress: () => setPage('inbox'),
+            },
+            {
+              id: 'add',
+              icon: icons.add,
+              label: t('Add item', 'Eintrag hinzufügen'),
+              prominent: true,
+              onPress: () => setStatus(t('Item added', 'Eintrag hinzugefügt')),
+            },
+          ]}
+        />
+      </View>
+    </View>
+  );
+}
+export function ToolTipExample({ de = false }: StoryProps) {
+  const t = (en: string, german: string) => (de ? german : en);
+  const [shown, setShown] = React.useState(true);
+  return (
+    <View style={{ gap: 16 }}>
+      <View>
+        {shown ? (
+          <UI.ToolTip
+            text={t('Sorts by the date added.', 'Sortiert nach dem Datum.')}
+            at={0.25}
+            onClose={() => setShown(false)}
+          />
+        ) : null}
+        <View style={{ flexDirection: 'row', gap: 8, paddingTop: 6 }}>
+          <View style={{ flex: 1 }}>
+            <UI.Button
+              variant="tonal"
+              label={t('Sort', 'Sortieren')}
+              onPress={() => setShown(true)}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <UI.Button variant="tonal" label={t('Filter', 'Filtern')} onPress={() => {}} />
+          </View>
+        </View>
+        <View style={{ paddingTop: 6 }}>
+          <UI.ToolTip
+            side="below"
+            at={0.75}
+            text={t('Narrows the list down.', 'Grenzt die Liste ein.')}
+          />
+        </View>
+      </View>
+    </View>
+  );
+}
 export const catalogStories = {
   'progress-bar': ProgressBarExample,
   'step-indicator': StepIndicatorExample,
@@ -1607,6 +1739,8 @@ export const catalogStories = {
   pressable: PressableExample,
   feedback: FeedbackExample,
   'advanced-sheet': AdvancedSheetExample,
+  'floating-bar': FloatingBarExample,
+  'tool-tip': ToolTipExample,
   layout: LayoutExample,
 };
 export function CatalogExamples({ kind, de = false }: { kind: string; de?: boolean }) {

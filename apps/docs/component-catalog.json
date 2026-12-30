@@ -408,5 +408,29 @@
     "props": "scrollOffset;contentContainerStyle;keyboardShouldPersistTaps;ref",
     "guidance": "Use it as the scroll view of any screen with a text field. iOS insets it natively; on edge-to-edge Android it gives up the part the keyboard covers, so the system can scroll the field into view. It must reach the bottom of the screen; do not wrap it in `KeyboardAvoidingView` or `KeyboardInsetView`, and do not use it inside sheets or dialogs, which handle the keyboard themselves. Taps on buttons count while the keyboard is open. Pass a Reanimated shared value as `scrollOffset` to move a header with the page; it takes the place of `onScroll`. The browser preview cannot show the keyboard: check it on devices.",
     "guidanceDe": "Verwende sie als Scrollansicht jedes Bildschirms mit Textfeld. iOS passt den Innenabstand nativ an; unter Android mit Edge-to-Edge gibt sie den von der Tastatur verdeckten Teil frei, damit das System das Feld ins Bild scrollen kann. Sie muss bis zum unteren Bildschirmrand reichen. Umschließe sie nicht mit `KeyboardAvoidingView` oder `KeyboardInsetView`, und verwende sie nicht in Sheets oder Dialogen, die sich selbst um die Tastatur kümmern. Buttons reagieren auch bei geöffneter Tastatur auf den ersten Tipp. Übergib einen Reanimated-Shared-Value als `scrollOffset`, um einen Kopfbereich mitzubewegen; er ersetzt `onScroll`. Die Browser-Vorschau zeigt keine Tastatur: Prüfe das Verhalten auf Geräten."
+  },
+  {
+    "slug": "floating-bar",
+    "story": "floating-bar",
+    "exports": ["FloatingBar"],
+    "title": "Floating bar",
+    "titleDe": "Schwebende Leiste",
+    "description": "Three to five plain icons in one floating pill, for an app's pages or a screen's tools.",
+    "descriptionDe": "Drei bis fünf schlichte Icons in einer schwebenden Pille, für die Seiten einer App oder die Werkzeuge eines Bildschirms.",
+    "props": "items;role;above;tip;accent;material;onLayout;style",
+    "guidance": "The bar writes no words, so give every item a clear `label`: screen readers read it, and it shows while the icon is held, hovered or focused by keyboard. If people need the words in view, use `TabBar`; for buttons of different widths, `Toolbar`. Set `role=\"tab\"` where one item is always in use. At most one item is `prominent`. An active icon gets `fill`, so it can draw itself solid; an icon that ignores it still stands on the pill. `above` puts the options of the item in use into the same box, and `tip` a sentence over one item. The bar grows upwards for both, so place it by its lower edge. The app keeps position, safe area and routing; leave `FLOATING_BAR_HEIGHT` and the gap free under scrolling content. In a browser the bar is one Tab stop: arrows, Home and End move, Enter and Space pick.",
+    "guidanceDe": "Die Leiste zeigt keine Wörter. Gib deshalb jedem Eintrag ein klares `label`: Screenreader lesen es vor, und es erscheint, solange das Icon gehalten, mit der Maus berührt oder per Tastatur fokussiert wird. Müssen die Wörter sichtbar sein, nimm `TabBar`, für unterschiedlich breite Buttons `Toolbar`. Setze `role=\"tab\"`, wenn immer ein Eintrag aktiv ist. Höchstens ein Eintrag ist `prominent`. Ein aktives Icon erhält `fill` und kann sich damit gefüllt zeichnen; ignoriert es den Wert, steht es trotzdem auf der Pille. `above` legt die Optionen des aktiven Eintrags in dieselbe Fläche, `tip` einen Satz über einen Eintrag. Für beides wächst die Leiste nach oben, platziere sie also an ihrer Unterkante. Position, Safe Area und Routing bleiben bei der App; halte unter scrollenden Inhalten `FLOATING_BAR_HEIGHT` und den Abstand frei. Im Browser ist die Leiste ein Tab-Stopp: Pfeiltasten, Pos1 und Ende bewegen, Eingabe und Leertaste wählen."
+  },
+  {
+    "slug": "tool-tip",
+    "story": "tool-tip",
+    "exports": ["ToolTip"],
+    "title": "Tooltip",
+    "titleDe": "Tooltip",
+    "description": "One short sentence pointing at the control it is about.",
+    "descriptionDe": "Ein kurzer Satz, der auf das Bedienelement zeigt, um das es geht.",
+    "props": "text;at;side;onClose",
+    "guidance": "Place it directly above the row it is about, or below it with `side=\"below\"`. `at` says where along the row it points, from 0 at the start to 1 at the end: for the second of four equal buttons, (1 + 0.5) / 4. The bubble stays inside the row and follows the reading direction. `onClose` adds a ✕; the app decides when a tip shows and remembers that it was closed. Say one thing, once, and never put anything there that people cannot do without. For a `FloatingBar`, pass `tip` instead: the bar works out the place. For content that opens from a control use `Popover`.",
+    "guidanceDe": "Platziere ihn direkt über der Zeile, um die es geht, oder mit `side=\"below\"` darunter. `at` sagt, wohin er entlang der Zeile zeigt, von 0 am Anfang bis 1 am Ende: beim zweiten von vier gleich breiten Buttons (1 + 0,5) / 4. Die Blase bleibt innerhalb der Zeile und folgt der Leserichtung. `onClose` ergänzt ein ✕; wann ein Tooltip erscheint und dass er geschlossen wurde, merkt sich die App. Sage eine Sache, einmal, und nichts, worauf man angewiesen ist. Bei einer `FloatingBar` übergib stattdessen `tip`: Die Leiste ermittelt die Stelle selbst. Für Inhalte, die sich aus einem Bedienelement öffnen, nimm `Popover`."
   }
 ]
