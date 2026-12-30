@@ -32,6 +32,10 @@ export function SheetExample() {
 }
 ```
 
+## Nur der Griff
+
+Unter iOS und im Web steht unter dem Griff „Schließen“. Mit `closeButton={false}` für ein einzelnes Sheet oder `sheetCloseButton: false` in `extendTheme` für alle bleibt nur der Griff, wie bei Apples eigenen Sheets. Für Screenreader bleibt er eine beschriftete Schließen-Schaltfläche, und der Hintergrund schließt das Sheet weiterhin. Android zeigt die geschriebene Schaltfläche nie.
+
 ## Scrollbarer Inhalt
 
 Das Sheet fügt nicht automatisch eine Scroll-View hinzu. Lege für längere Inhalte eine begrenzte `ScrollView` oder Liste hinein und teste sie mit geöffneter Tastatur und großer Schrift. Die Geste zum Schließen sitzt am Griff, damit scrollbare Inhalte unabhängig bedienbar bleiben.
@@ -78,6 +82,7 @@ Aus der öffentlichen TypeScript-API erzeugt; CI prüft diese Tabellen auf Ände
 | `dismissible` | `boolean` | optional | — | — |
 | `keyboardAware` | `boolean` | optional | — | Reserve Android keyboard space for searchable modal content; iOS keeps native avoidance. |
 | `onClose` | `() => void` | ja | — | — |
+| `closeButton` | `boolean` | optional | — | Write “Close” under the handle on iOS and web. Defaults to the theme's 'sheetCloseButton', else on. |
 | `maxHeight` | `DimensionValue` | optional | — | — |
 | `onShow` | `() => void` | optional | — | — |
 | `children` | `React.ReactNode` | ja | — | — |

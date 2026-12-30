@@ -507,6 +507,14 @@ export function MenusExample({ de = false }: StoryProps) {
             onPress: () => setStatus(t('Action selected', 'Aktion ausgewählt')),
           },
         ]}
+        destructiveItems={[
+          {
+            id: 'delete',
+            label: t('Delete example', 'Beispiel löschen'),
+            icon: UI.BackIcon,
+            onPress: () => setStatus(t('Delete selected', 'Löschen ausgewählt')),
+          },
+        ]}
       />
       <UI.Text accessibilityLiveRegion="polite">{status}</UI.Text>
     </View>
@@ -570,6 +578,7 @@ export function FeedbackExample({ de = false }: StoryProps) {
           message={t('Changes saved', 'Änderungen gespeichert')}
           actionLabel={t('Undo', 'Rückgängig')}
           onAction={() => setStatus(t('Undo selected', 'Rückgängig ausgewählt'))}
+          onDismiss={() => setStatus(t('Message dismissed', 'Meldung ausgeblendet'))}
         />
       </View>
       <UI.Text accessibilityLiveRegion="polite">{status}</UI.Text>

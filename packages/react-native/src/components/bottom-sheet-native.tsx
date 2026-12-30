@@ -12,6 +12,8 @@ export interface BottomSheetProps extends MaterialOptions {
   /** Reserve Android keyboard space for searchable modal content; iOS keeps native avoidance. */
   keyboardAware?: boolean;
   onClose: () => void;
+  /** Write “Close” under the handle on iOS and web. Defaults to the theme's `sheetCloseButton`, else on. */
+  closeButton?: boolean;
   maxHeight?: DimensionValue;
   onShow?: () => void;
   children: React.ReactNode;
@@ -24,6 +26,7 @@ export function BottomSheet({
   maxHeight = '90%',
   onShow,
   children,
+  closeButton,
   ...materialOptions
 }: BottomSheetProps) {
   const requestClose = () => {
@@ -52,6 +55,7 @@ export function BottomSheet({
                 visible={visible}
                 onClose={requestClose}
                 dismissible={dismissible}
+                closeButton={closeButton}
                 panelStyle={{ paddingBottom: insets.bottom + 16, maxHeight }}
               >
                 {children}

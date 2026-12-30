@@ -69,4 +69,8 @@ Häufige Rollen sind `bg-background`, `text-foreground`, `bg-primary`, `text-pri
 
 `useThemeColors()` liefert konkrete Farbwerte für native Eigenschaften und SVG. Rufe den Hook innerhalb des Providers auf, zum Beispiel `const colors = useThemeColors()`, und verwende `<YourIcon color={colors.primary} />`.
 
+## Schatten für schwebende Flächen
+
+`useFloatingShadow()` liefert den Schatten der soliden `Snackbar` als Style für deine eigenen schwebenden Flächen: ein weiter, weicher Schatten mit einem engen an der Kante, in dunklen Themes kräftiger. Android vor Version 9 erhält stattdessen eine Elevation. Der Schatten ist neutral; mit `floatingShadow` in `extendTheme` gibst du einen eigenen CSS-`boxShadow` an.
+
 Für Android-Hintergrundbildfarben siehe [Systemfarben](/de/docs/native/system-colors). Du kannst deine Nutzer zwischen Systemfarben und deinem eigenen Theme wählen lassen.

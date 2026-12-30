@@ -72,6 +72,7 @@ Aus der öffentlichen TypeScript-API erzeugt; CI prüft diese Tabellen auf Ände
 | --- | --- | --- | --- | --- |
 | `dismissible` | `boolean` | optional | `true` | — |
 | `dragFrom` | `'handle' \| 'panel'` | optional | — | — |
+| `closeButton` | `boolean` | optional | — | Write “Close” under the handle on iOS and web. Defaults to the theme's 'sheetCloseButton', else on. |
 | `sheet` | `Sheet` | ja | — | — |
 | `visible` | `boolean` | ja | — | — |
 | `onClose` | `() => void` | ja | — | — |
@@ -103,6 +104,7 @@ Zusätzlich gelten die geerbten React-Native-Props des angegebenen Basistyps (z.
 | `visible` | `boolean` | ja | — | — |
 | `dismissible` | `boolean` | optional | — | — |
 | `onClose` | `() => void` | ja | — | — |
+| `closeButton` | `boolean` | optional | — | Write “Close” under the handle on iOS and web. Defaults to the theme's 'sheetCloseButton', else on. |
 | `children` | `React.ReactNode` | ja | — | — |
 | `material` | `'auto' \| 'glass' \| 'solid'` | optional | — | — |
 | `glassStyle` | `'regular' \| 'clear'` | optional | — | — |

@@ -15,6 +15,7 @@ import {
   useThemeColors,
   useIsolinePlatform,
   useLabels,
+  useIsolineTheme,
 } from '../provider.tsx';
 import { elevation, useMotion } from '../provider.tsx';
 
@@ -27,6 +28,8 @@ export interface BottomSheetProps extends MaterialOptions {
   dismissible?: boolean;
   keyboardAware?: boolean;
   onClose: () => void;
+  /** Write “Close” under the handle on iOS and web. Defaults to the theme's `sheetCloseButton`, else on. */
+  closeButton?: boolean;
   /** Caps long lists; the default leaves space for the status bar. */
   maxHeight?: DimensionValue;
   /** Runs once the sheet is on screen, e.g. to focus an input. */
@@ -47,6 +50,7 @@ export function BottomSheet({
   maxHeight = '90%',
   onShow,
   children,
+  closeButton,
   material = 'solid',
   glassStyle,
   tintColor,
@@ -63,6 +67,8 @@ export function BottomSheet({
   const Inset = keyboardAware ? KeyboardInsetView : View;
   const Box = (web ? View : Animated.View) as typeof Animated.View;
   const labels = useLabels();
+  const { sheetCloseButton } = useIsolineTheme();
+  const written = closeButton ?? sheetCloseButton ?? true;
   const colors = useThemeColors();
   const { spatial } = useMotion();
   const { scrimStyle, panelStyle, onPanelLayout, drag, height, reducedMotion } =
@@ -187,7 +193,7 @@ export function BottomSheet({
                       </Pressable>
                     </GestureDetector>
                   ) : null}
-                  {dismissible ? (
+                  {dismissible && written ? (
                     <Pressable
                       onPress={requestClose}
                       accessibilityRole="button"
