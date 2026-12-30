@@ -111,7 +111,7 @@ export function FilterChip({
   // its bounding box.
   return (
     <Container
-      className="shrink-0 overflow-hidden"
+      className="max-w-full shrink-0 overflow-hidden"
       style={[{ borderRadius: ios ? 22 : corner.large }, !web && !ios && squish.style]}
     >
       <Pressable
@@ -145,22 +145,33 @@ export function FilterChip({
             : {}),
         }}
       >
-        {Icon ? <Icon size={16} color={foreground} /> : null}
+        {Icon ? (
+          // Beside a long label the symbol keeps its size, in the browser too.
+          <View style={{ flexShrink: 0 }}>
+            <Icon size={16} color={foreground} />
+          </View>
+        ) : null}
 
         {/* Coloured inline from the same value the icon uses, rather than
             through a class, so the two cannot diverge and the label keeps a
             colour even if the class does not resolve. */}
         <Text
           variant="labelLarge"
-          numberOfLines={1}
+          // A long label takes a second line before it is cut, and never runs off the row.
+          numberOfLines={2}
           style={{
+            flexShrink: 1,
             color: foreground,
             ...(ios ? { fontSize: 15, fontWeight: '500' as const } : {}),
           }}
         >
           {label}
         </Text>
-        {Trailing ? <Trailing size={ios ? 14 : 16} color={foreground} /> : null}
+        {Trailing ? (
+          <View style={{ flexShrink: 0 }}>
+            <Trailing size={ios ? 14 : 16} color={foreground} />
+          </View>
+        ) : null}
       </Pressable>
     </Container>
   );

@@ -35,6 +35,10 @@ export interface IsolineTheme {
   tokens: Readonly<Record<string, string>>;
   typography?: Partial<Record<TextVariant, TypographyRole>>;
   sheetGesture?: 'handle' | 'panel';
+  /** Whether sheets on iOS and web write “Close” under their handle; on by default. */
+  sheetCloseButton?: boolean;
+  /** A CSS `boxShadow` for what floats, where the neutral one does not suit the palette. */
+  floatingShadow?: string;
 }
 
 export const ROLE_VARIABLES = {
@@ -101,6 +105,8 @@ export function extendTheme(
     tokens?: Readonly<Record<string, string>>;
     typography?: IsolineTheme['typography'];
     sheetGesture?: IsolineTheme['sheetGesture'];
+    sheetCloseButton?: boolean;
+    floatingShadow?: string;
   },
 ): IsolineTheme {
   const typography = { ...base.typography };
@@ -114,6 +120,8 @@ export function extendTheme(
     tokens: { ...base.tokens, ...overrides.tokens },
     typography,
     sheetGesture: overrides.sheetGesture ?? base.sheetGesture,
+    sheetCloseButton: overrides.sheetCloseButton ?? base.sheetCloseButton,
+    floatingShadow: overrides.floatingShadow ?? base.floatingShadow,
   };
 }
 
@@ -172,3 +180,22 @@ export const elevation = {
   level4: 8,
   level5: 12,
 } as const;
+
+const FLOATING_SHADOW = {
+  light: '0 8px 28px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0, 0, 0, 0.10)',
+  dark: '0 8px 28px rgba(0, 0, 0, 0.55), 0 1px 4px rgba(0, 0, 0, 0.40)',
+} as const;
+
+/**
+ * What holds a floating thing off what it floats over: a wide soft shadow, and a
+ * tight one that keeps the edge. Android draws `boxShadow` from 9 (API 28) on;
+ * before that its own elevation stands in.
+ */
+export function floatingShadow(
+  theme: Pick<IsolineTheme, 'scheme' | 'floatingShadow'>,
+  os: string,
+  version: string | number,
+): { boxShadow: string } | { elevation: number } {
+  if (os === 'android' && Number(version) < 28) return { elevation: elevation.level3 };
+  return { boxShadow: theme.floatingShadow ?? FLOATING_SHADOW[theme.scheme] };
+}

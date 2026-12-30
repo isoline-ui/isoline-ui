@@ -28,6 +28,10 @@ export function UnreadFilter() {
 
 Ein nicht ausgewählter Chip hat eine eigene Füllung. Verwende `surface="popover"` in einem gemeinsamen Dialog oder Sheet beziehungsweise `surface="surfaceContainerHigh"` auf dieser Farbfläche. Auf einem normalen Bildschirm passt der Standard `background`.
 
+## Lange Beschriftungen
+
+Ein Chip wird nie breiter als seine Zeile. Eine längere Beschriftung nutzt eine zweite Zeile, bevor sie gekürzt wird. Lass Chips in einer Zeile mit `flex-wrap` umbrechen, damit alle sichtbar bleiben.
+
 ## Eine Auswahl öffnen
 
 Ein Chip kann statt des direkten Umschaltens ein Sheet öffnen. Ergänze ein nachfolgendes Chevron-Icon und setze `selected` danach, ob ein Filter aktiv ist. Das Sheet und seinen Zustand verwaltest du in deiner App. Verstecke die einzige Änderungsmöglichkeit nicht hinter `onLongPress`.

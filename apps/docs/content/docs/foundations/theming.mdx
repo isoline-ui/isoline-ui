@@ -69,4 +69,8 @@ Common roles include `bg-background`, `text-foreground`, `bg-primary`, `text-pri
 
 `useThemeColors()` returns literal strings for native properties and SVG. Use it inside your provider, for example `const colors = useThemeColors()` and `<YourIcon color={colors.primary} />`.
 
+## Shadows for floating views
+
+`useFloatingShadow()` returns the shadow Isoline's solid `Snackbar` wears, as a style for your own floating views: a wide soft shadow with a tight one at the edge, deeper in dark themes. Android before 9 gets elevation instead. The shadow is neutral; set `floatingShadow` in `extendTheme` to a CSS `boxShadow` string to tint it.
+
 For Android wallpaper colors, see [System colors](/en/docs/native/system-colors). You can let users choose between those colors and your brand theme.

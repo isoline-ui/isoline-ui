@@ -48,7 +48,11 @@ Verwende Verben wie „In den Posteingang verschieben“ oder „Element teilen�
 
 Verwende `MenuSheetRows` innerhalb eines eigenen `BottomSheet`, wenn du einen eigenen Kopfbereich oder zusätzliche Inhalte möchtest. Übergib dieselben `items` und einen `onClose`-Callback. Es rendert die Zeilen ohne ein weiteres Modal.
 
-Die aktuelle Eintrags-API bietet keine Eigenschaften für Deaktivierung, Untertitel oder destruktive Aktionen. `color` passt die Icon-Farbe an. Kennzeichne destruktive Aktionen aber nicht allein über Farbe. Bestätige irreversible Aktionen bei Bedarf in deinem eigenen Ablauf.
+## Destruktive Aktionen
+
+Übergib Aktionen, die etwas entfernen, als `destructiveItems`. Diese Zeilen stehen auf einer eigenen Karte unter den übrigen, Icon und Beschriftung in der Fehlerfarbe. `MenuSheetRows` bietet dafür `destructive`. Die Beschriftung muss trotzdem sagen, was passiert: Verlass dich nicht allein auf Farbe.
+
+Die Eintrags-API bietet keine Eigenschaften für Deaktivierung oder Untertitel. `color` passt die Icon-Farbe an. Bestätige irreversible Aktionen bei Bedarf in deinem eigenen Ablauf.
 
 ## Eigenschaften
 
@@ -58,6 +62,7 @@ Die aktuelle Eintrags-API bietet keine Eigenschaften für Deaktivierung, Unterti
 | `title`                  | `string · required`               | Überschrift der Aktionsliste.                   |
 | `subject`                | `string`                          | Optionaler Kontext unter dem Titel.             |
 | `items`                  | `MenuSheetItem[] · required`      | Einträge mit id, icon, label und onPress.       |
+| `destructiveItems`       | `MenuSheetItem[]`                 | Einträge auf eigener Karte in der Fehlerfarbe.  |
 | `item.color / item.fill` | `string`                          | Optionale abweichende Icon-Farbe oder -Füllung. |
 
 Die eigene [Floating-Toolbar-Anleitung](/de/docs/components/floating-toolbar) zeigt Positionierung, Safe-Area-Abstände und Aktionen in einer interaktiven Vorschau.
@@ -77,6 +82,8 @@ Aus der öffentlichen TypeScript-API erzeugt; CI prüft diese Tabellen auf Ände
 | `title` | `string` | ja | — | — |
 | `subject` | `string` | optional | — | A line under the title saying what the actions would act on. |
 | `items` | `MenuSheetItem[]` | ja | — | — |
+| `destructiveItems` | `MenuSheetItem[]` | optional | `[]` | What takes something away: in the error colour, on a card of its own under the rest. |
+| `closeButton` | `boolean` | optional | — | Write “Close” under the handle on iOS and web. Defaults to the theme's 'sheetCloseButton', else on. |
 | `material` | `'auto' \| 'glass' \| 'solid'` | optional | — | — |
 | `glassStyle` | `'regular' \| 'clear'` | optional | — | — |
 | `tintColor` | `string` | optional | — | — |
@@ -91,6 +98,7 @@ Aus der öffentlichen TypeScript-API erzeugt; CI prüft diese Tabellen auf Ände
 | --- | --- | --- | --- | --- |
 | `items` | `MenuSheetItem[]` | ja | — | — |
 | `onClose` | `() => void` | ja | — | — |
+| `destructive` | `boolean` | optional | `false` | For rows that take something away: error ink, and a card on every platform. |
 
 [Typdefinition und Implementierung](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/menu-sheet.tsx)
 

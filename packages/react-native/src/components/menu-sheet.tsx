@@ -31,6 +31,10 @@ export interface MenuSheetProps extends MaterialOptions {
   /** A line under the title saying what the actions would act on. */
   subject?: string;
   items: MenuSheetItem[];
+  /** What takes something away: in the error colour, on a card of its own under the rest. */
+  destructiveItems?: MenuSheetItem[];
+  /** Write “Close” under the handle on iOS and web. Defaults to the theme's `sheetCloseButton`, else on. */
+  closeButton?: boolean;
 }
 
 /**
@@ -48,10 +52,18 @@ export function MenuSheet({
   title,
   subject,
   items,
+  destructiveItems = [],
+  closeButton,
   ...materialOptions
 }: MenuSheetProps) {
   return (
-    <BottomSheet {...materialOptions} visible={visible} onClose={onClose} maxHeight="85%">
+    <BottomSheet
+      {...materialOptions}
+      visible={visible}
+      onClose={onClose}
+      closeButton={closeButton}
+      maxHeight="85%"
+    >
       <SheetScrollView style={{ flexGrow: 0 }} keyboardShouldPersistTaps="handled">
         <View className="mb-2 gap-1 px-2">
           <Text variant="heading">{title}</Text>
@@ -63,6 +75,11 @@ export function MenuSheet({
         </View>
 
         <MenuSheetRows items={items} onClose={onClose} />
+        {destructiveItems.length > 0 ? (
+          <View style={{ paddingTop: 12 }}>
+            <MenuSheetRows items={destructiveItems} onClose={onClose} destructive />
+          </View>
+        ) : null}
       </SheetScrollView>
     </BottomSheet>
   );
@@ -72,9 +89,12 @@ export function MenuSheet({
 export function MenuSheetRows({
   items,
   onClose,
+  destructive = false,
 }: {
   items: MenuSheetItem[];
   onClose: () => void;
+  /** For rows that take something away: error ink, and a card on every platform. */
+  destructive?: boolean;
 }) {
   const ios = useIsolinePlatform() === 'ios';
   const colors = useThemeColors();
@@ -90,10 +110,16 @@ export function MenuSheetRows({
               overflow: 'hidden',
               backgroundColor: colors.surfaceContainerLowest,
             }
-          : undefined
+          : destructive
+            ? {
+                borderRadius: 16,
+                overflow: 'hidden',
+                backgroundColor: colors.surfaceContainerLowest,
+              }
+            : undefined
       }
     >
-      {items.map((item) => {
+      {items.map((item, index) => {
         const Icon = item.icon;
 
         return (
@@ -110,7 +136,7 @@ export function MenuSheetRows({
                 ios
                   ? {
                       borderRadius: 0,
-                      borderBottomWidth: 1,
+                      borderBottomWidth: index < items.length - 1 ? 1 : 0,
                       borderBottomColor: colors.outlineVariant,
                     }
                   : undefined
@@ -120,10 +146,15 @@ export function MenuSheetRows({
             >
               <Icon
                 size={22}
-                color={item.color ?? colors.onSurfaceVariant}
+                color={item.color ?? (destructive ? colors.error : colors.onSurfaceVariant)}
                 {...(item.fill ? { fill: item.fill } : null)}
               />
-              <Text className="flex-1 text-base font-medium">{item.label}</Text>
+              <Text
+                className="flex-1 text-base font-medium"
+                style={destructive ? { color: colors.error } : undefined}
+              >
+                {item.label}
+              </Text>
             </Pressable>
           </View>
         );

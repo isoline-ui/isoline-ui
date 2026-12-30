@@ -51,6 +51,7 @@ function FeedbackExample({ de = false }: StoryProps) {
           message={t('Changes saved', 'Änderungen gespeichert')}
           actionLabel={t('Undo', 'Rückgängig')}
           onAction={() => setStatus(t('Undo selected', 'Rückgängig ausgewählt'))}
+          onDismiss={() => setStatus(t('Message dismissed', 'Meldung ausgeblendet'))}
         />
       </View>
       <UI.Text accessibilityLiveRegion="polite">{status}</UI.Text>
@@ -93,6 +94,7 @@ Generated from the public TypeScript API; CI checks these tables for drift. “�
 | `bottom` | `number` | optional | `12` | — |
 | `actionLabel` | `string` | optional | — | — |
 | `onAction` | `() => void` | optional | — | — |
+| `onDismiss` | `() => void` | optional | — | Lets a push down or to a side send it away; hiding it is the app's. Needs a 'GestureHandlerRootView' above it. Screen readers get it as an action. |
 | `material` | `'auto' \| 'glass' \| 'solid'` | optional | `'solid'` | — |
 | `glassStyle` | `'regular' \| 'clear'` | optional | — | — |
 | `tintColor` | `string` | optional | — | — |

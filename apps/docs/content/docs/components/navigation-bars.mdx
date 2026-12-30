@@ -51,6 +51,7 @@ function FeedbackExample({ de = false }: StoryProps) {
           message={t('Changes saved', 'Änderungen gespeichert')}
           actionLabel={t('Undo', 'Rückgängig')}
           onAction={() => setStatus(t('Undo selected', 'Rückgängig ausgewählt'))}
+          onDismiss={() => setStatus(t('Message dismissed', 'Meldung ausgeblendet'))}
         />
       </View>
       <UI.Text accessibilityLiveRegion="polite">{status}</UI.Text>

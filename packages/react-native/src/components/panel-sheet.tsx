@@ -27,13 +27,9 @@ function NativePanelSheet({
   dismissible = true,
   onClose,
   children,
+  closeButton,
   ...materialOptions
-}: {
-  visible: boolean;
-  dismissible?: boolean;
-  onClose: () => void;
-  children: React.ReactNode;
-} & MaterialOptions) {
+}: PanelSheetProps) {
   const requestClose = React.useCallback(() => {
     if (dismissible) onClose();
   }, [dismissible, onClose]);
@@ -71,6 +67,7 @@ function NativePanelSheet({
         visible={visible}
         onClose={requestClose}
         dismissible={dismissible}
+        closeButton={closeButton}
         lift={lift}
         panelStyle={panel}
       >
@@ -90,6 +87,8 @@ export interface PanelSheetProps extends MaterialOptions {
   visible: boolean;
   dismissible?: boolean;
   onClose: () => void;
+  /** Write “Close” under the handle on iOS and web. Defaults to the theme's `sheetCloseButton`, else on. */
+  closeButton?: boolean;
   children: React.ReactNode;
 }
 export function PanelSheet(props: PanelSheetProps) {

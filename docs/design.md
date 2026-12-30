@@ -7,7 +7,8 @@ Consumers define their own identity through theme values and typography.
 - Android keeps contained ripples; iOS receives pressed-opacity feedback.
 - Native switches keep OS geometry and use semantic brand colours.
 - BackIcon uses a chevron on iOS; route handling belongs to the consumer.
-- Sheet dismissal has an accessible Close action and an explicit handle gesture.
+- Sheet dismissal has an accessible Close action and an explicit handle gesture. The
+  written Close can be turned off; the handle then remains the labelled action.
 - Dialogs support safe areas, keyboard avoidance and scrollable form contents.
 - Honour system text scaling, reduced motion and platform accessibility.
 - Motion has two schemes, chosen on the provider: Expressive springs, or `calm`,

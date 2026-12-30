@@ -59,6 +59,7 @@ export function SheetFrame({
   panelStyle,
   children,
   dragFrom,
+  closeButton,
   material = 'solid',
   glassStyle,
   tintColor,
@@ -67,6 +68,8 @@ export function SheetFrame({
 }: {
   dismissible?: boolean;
   dragFrom?: 'handle' | 'panel';
+  /** Write “Close” under the handle on iOS and web. Defaults to the theme's `sheetCloseButton`, else on. */
+  closeButton?: boolean;
   sheet: Sheet;
   visible: boolean;
   onClose: () => void;
@@ -86,6 +89,7 @@ export function SheetFrame({
   const edge = sheetEdgeLayout(glass, colors.surfaceContainerLow);
 
   const wholePanel = (dragFrom ?? theme.sheetGesture ?? 'handle') === 'panel';
+  const written = ios && (closeButton ?? theme.sheetCloseButton ?? true);
   return (
     // Once closed it takes no more touches, though it is still sliding away.
     <View className="flex-1" pointerEvents={visible ? 'auto' : 'none'}>
@@ -146,6 +150,8 @@ export function SheetFrame({
               <GestureDetector gesture={wholePanel ? Gesture.Native() : sheet.pull}>
                 <Pressable
                   onPress={onClose}
+                  // Alone, the handle is the one control that closes: a full touch target.
+                  hitSlop={ios && !written ? { bottom: 16 } : undefined}
                   accessibilityRole="button"
                   accessibilityLabel={labels.close}
                   className="-mx-4 -mt-3 items-center py-3"
@@ -158,7 +164,7 @@ export function SheetFrame({
               </GestureDetector>
             ) : null}
 
-            {ios && dismissible ? (
+            {written && dismissible ? (
               <Pressable
                 onPress={onClose}
                 accessibilityRole="button"

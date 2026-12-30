@@ -32,6 +32,10 @@ export function SheetExample() {
 }
 ```
 
+## Only the handle
+
+On iOS and web the sheet writes “Close” under its handle. Set `closeButton={false}` for one sheet, or `sheetCloseButton: false` in `extendTheme` for all of them, and the handle stands alone as in Apple's own sheets. It stays a labeled Close button for screen readers, and the backdrop still closes the sheet. Android never shows the written button.
+
 ## Content that scrolls
 
 The sheet does not automatically add a scroll view. Put a bounded `ScrollView` or list inside when your content is long, and try it with the keyboard open and large text. The drag-to-dismiss gesture belongs to the handle so it can coexist with scrolling content.
@@ -78,6 +82,7 @@ Generated from the public TypeScript API; CI checks these tables for drift. “�
 | `dismissible` | `boolean` | optional | — | — |
 | `keyboardAware` | `boolean` | optional | — | Reserve Android keyboard space for searchable modal content; iOS keeps native avoidance. |
 | `onClose` | `() => void` | yes | — | — |
+| `closeButton` | `boolean` | optional | — | Write “Close” under the handle on iOS and web. Defaults to the theme's 'sheetCloseButton', else on. |
 | `maxHeight` | `DimensionValue` | optional | — | — |
 | `onShow` | `() => void` | optional | — | — |
 | `children` | `React.ReactNode` | yes | — | — |

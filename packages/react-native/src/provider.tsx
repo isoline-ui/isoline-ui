@@ -6,6 +6,7 @@ import {
   resolveThemeColors,
   rippleColors,
   elevation,
+  floatingShadow,
   type IsolineTheme,
   type ThemeColors,
   type RippleColors,
@@ -145,6 +146,10 @@ export function useThemeColors() {
 }
 export function useRipple() {
   return useUI().ripple;
+}
+/** The shadow for an app's own floating views, as Isoline's solid ones wear it. */
+export function useFloatingShadow(): ViewStyle {
+  return floatingShadow(useUI().theme, Platform.OS, Platform.Version);
 }
 export function useLabels() {
   return useUI().labels;
