@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.3.0](https://github.com/isoline-ui/isoline-ui/compare/v2.2.0...v2.3.0) (2026-12-30)
+
+
+### Features
+
+* add a floating icon bar and a tooltip ([3cd0477](https://github.com/isoline-ui/isoline-ui/commit/3cd0477c0a015715c4273c24d542cdcd0d46f895))
+* add a floating icon bar and a tooltip ([5e7775f](https://github.com/isoline-ui/isoline-ui/commit/5e7775f13e7e030d1193c2861c41a6aa919eba6f))
+* handle-only sheets, destructive menu rows and a snackbar you can push away ([4203c84](https://github.com/isoline-ui/isoline-ui/commit/4203c84e3af3f26776569276c29e462d2dcb7334))
+* handle-only sheets, destructive menu rows and a snackbar you can push away ([66083fd](https://github.com/isoline-ui/isoline-ui/commit/66083fd8cfc4db700a47919b8ae16c85d8804b5f))
+
 ## [2.2.0](https://github.com/isoline-ui/isoline-ui/compare/v2.1.3...v2.2.0) (2026-12-25)
 
 
