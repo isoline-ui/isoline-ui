@@ -1,0 +1,100 @@
+---
+title: 'Tooltip'
+description: 'One short sentence pointing at the control it is about.'
+---
+
+<ComponentPreview kind="catalog-tool-tip" />
+
+One short sentence pointing at the control it is about.
+
+## Usage and states
+
+Place it directly above the row it is about, or below it with `side="below"`. `at` says where along the row it points, from 0 at the start to 1 at the end: for the second of four equal buttons, (1 + 0.5) / 4. The bubble stays inside the row and follows the reading direction. `onClose` adds a ✕; the app decides when a tip shows and remembers that it was closed. Say one thing, once, and never put anything there that people cannot do without. For a `FloatingBar`, pass `tip` instead: the bar works out the place. For content that opens from a control use `Popover`.
+
+## Complete example
+
+The demo and this example use the same implementation. Reuse the existing provider when integrating this into an app.
+
+```tsx title="TooltipExample.tsx"
+import * as React from 'react';
+import { View, ScrollView } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import * as UI from '@isoline-ui/react-native';
+
+type StoryProps = { de?: boolean };
+
+function ToolTipExample({ de = false }: StoryProps) {
+  const t = (en: string, german: string) => (de ? german : en);
+  const [shown, setShown] = React.useState(true);
+  return (
+    <View style={{ gap: 16 }}>
+      <View>
+        {shown ? (
+          <UI.ToolTip
+            text={t('Sorts by the date added.', 'Sortiert nach dem Datum.')}
+            at={0.25}
+            onClose={() => setShown(false)}
+          />
+        ) : null}
+        <View style={{ flexDirection: 'row', gap: 8, paddingTop: 6 }}>
+          <View style={{ flex: 1 }}>
+            <UI.Button
+              variant="tonal"
+              label={t('Sort', 'Sortieren')}
+              onPress={() => setShown(true)}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <UI.Button variant="tonal" label={t('Filter', 'Filtern')} onPress={() => {}} />
+          </View>
+        </View>
+        <View style={{ paddingTop: 6 }}>
+          <UI.ToolTip
+            side="below"
+            at={0.75}
+            text={t('Narrows the list down.', 'Grenzt die Liste ein.')}
+          />
+        </View>
+      </View>
+    </View>
+  );
+}
+
+export function Example() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <UI.IsolineProvider theme={UI.themes.violet.light}>
+          <ToolTipExample de={false} />
+        </UI.IsolineProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
+}
+```
+
+## API
+
+Public components: `ToolTip`.
+
+Check large text, disabled states and VoiceOver/TalkBack in the native screen. Browser demos do not replace device tests.
+
+{/* generated-api:start */}
+
+## Complete props reference
+
+Generated from the public TypeScript API; CI checks these tables for drift. “—” means no explicit default in the component function. The sections above explain use cases and state-dependent behavior.
+
+### ToolTip
+
+| Prop | Type | Required | Default | Behavior |
+| --- | --- | --- | --- | --- |
+| `text` | `string` | yes | — | One short sentence, or a name. |
+| `at` | `number` | yes | — | What it is about, as a share (0–1) of the row's width from its start. |
+| `side` | `'above' \| 'below'` | optional | `'above'` | Which side of what it is about it stands on; its point is on the other. |
+| `onClose` | `() => void` | optional | — | Adds a ✕, labelled by the provider's 'close'. Hiding the tip is the app's. |
+
+[Type definition and implementation](https://github.com/isoline-ui/isoline-ui/blob/main/packages/react-native/src/components/tool-tip.tsx)
+
+{/* generated-api:end */}

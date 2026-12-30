@@ -45,6 +45,8 @@ export * from './components/settings-row.tsx';
 export * from './components/fab-menu.tsx';
 export { usesPlatformMaterial } from './material.ts';
 export * from './components/tab-bar.tsx';
+export * from './components/floating-bar.tsx';
+export * from './components/tool-tip.tsx';
 export * from './components/popover.tsx';
 export * from './components/context-menu.tsx';
 export * from './components/floating-action-button.tsx';
